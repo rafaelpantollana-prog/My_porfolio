@@ -47,10 +47,20 @@ body { background: var(--bg); color: var(--ink2); font-family: var(--font-sans);
 /* Frosted-glass hero panel over the full-bleed portrait */
 /* Blurred backdrop uses a slight crop so its soft subject glow sits behind the sharp portrait. */
 .hero-img { object-position: 0% 10%; }
+.hero-portrait { object-position: 100% 50%; }
 .hero-copy-panel { min-width: 0; }
 @media (max-width: 47.99rem) {
   .hero-copy { width: 100%; max-width: 100%; }
-  .hero-copy-panel { width: min(100%, calc(100vw - 2.5rem)); max-width: 100%; overflow-wrap: anywhere; }
+  .hero-copy-panel {
+    width: min(100%, calc(100vw - 2.5rem));
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    background: rgba(20,43,69,.68);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 18px 44px -24px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14);
+  }
   .hero-copy-panel h1,
   .hero-copy-panel p { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 }

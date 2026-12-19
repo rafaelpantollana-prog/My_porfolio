@@ -1,5 +1,5 @@
-import { Coffee, Image as ImageIcon, Lightbulb, Users } from "lucide-react";
-import { ACTIVITIES } from "../data/content";
+import { Coffee, Lightbulb, Users } from "lucide-react";
+import { ACTIVITIES, PROFILE } from "../data/content";
 import { PageHero, Reveal, SampleTag, SectionTitle, Shell } from "../components/ui";
 
 /* Personal-voice placeholders for "Beyond the White Coat".
@@ -80,18 +80,21 @@ export default function ActivitiesPage({ navigate }: { navigate: (id: string) =>
 
             <Reveal delay={0.1} className="lg:col-span-2">
               <div
-                className="flex aspect-[4/5] h-full min-h-72 flex-col items-center justify-center gap-3 rounded-[20px] p-8 text-center lg:sticky lg:top-6"
-                style={{ border: "1.5px dashed var(--line)", background: "var(--surface)" }}
+                className="img-zoom relative aspect-[4/5] h-full min-h-72 overflow-hidden rounded-[20px] lg:sticky lg:top-6"
                 role="img"
-                aria-label="Photo placeholder — replace with a real photo"
+                aria-label={`${PROFILE.name} — profile photo`}
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full" style={{ border: "1px solid var(--line)", color: "var(--accent)" }} aria-hidden="true">
-                  <ImageIcon size={20} strokeWidth={1.8} />
-                </span>
-                <p className="serif text-lg font-semibold" style={{ color: "var(--ink)" }}>Replace with photo</p>
-                <p className="max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                  Add a real photo here — a team activity, outreach day, or a quiet moment outside the wards. Drop the file into <code className="tnum">public/</code> and swap this panel for an <code className="tnum">&lt;img&gt;</code>.
-                </p>
+                <img
+                  src={PROFILE.photo}
+                  alt={`Portrait of ${PROFILE.name}`}
+                  className="h-full w-full object-cover object-right-top"
+                  loading="lazy"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142B45]/65 via-transparent to-transparent" aria-hidden="true" />
+                <div className="absolute inset-x-5 bottom-5 rounded-2xl border px-4 py-3 backdrop-blur-md" style={{ borderColor: "rgba(255,255,255,.28)", background: "rgba(20,43,69,.32)" }}>
+                  <p className="serif text-lg font-semibold text-white">{PROFILE.name}</p>
+                  <p className="mt-1 text-sm" style={{ color: "rgba(255,255,255,.82)" }}>{PROFILE.title}</p>
+                </div>
               </div>
             </Reveal>
           </div>

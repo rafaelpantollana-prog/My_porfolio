@@ -267,7 +267,7 @@ export default function App() {
       {/* ── Bottom dock · mobile: 5 tabs + More ── */}
       <nav
         aria-label="Primary"
-        className="glass print:hidden fixed inset-x-3 z-[60] flex items-center gap-0.5 rounded-full border p-1.5 md:hidden"
+        className="glass print:hidden fixed inset-x-2 z-[60] flex items-center gap-1 rounded-[28px] border p-2 md:hidden"
         style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))", borderColor: "var(--line2)" }}
       >
         {PRIMARY_MOBILE.map((id) => {
@@ -277,26 +277,26 @@ export default function App() {
             <button
               key={id}
               type="button"
-              className={`dock-link min-w-0 flex-1 flex-col px-1 text-[10px] leading-tight ${isActive ? "active" : ""}`}
+              className={`dock-link min-h-[56px] min-w-0 flex-1 flex-col gap-1 px-1.5 text-[11px] leading-tight ${isActive ? "active" : ""}`}
               aria-current={isActive ? "true" : undefined}
               aria-label={LABELS[id]}
               onClick={() => navigate(id)}
             >
-              <Icon size={20} strokeWidth={isActive ? 2.1 : 1.9} aria-hidden />
-              <span className="mt-0.5">{SHORT[id]}</span>
+              <Icon size={21} strokeWidth={isActive ? 2.1 : 1.9} aria-hidden />
+              <span>{SHORT[id]}</span>
             </button>
           );
         })}
         <button
           type="button"
-          className={`dock-link min-w-0 flex-1 flex-col px-1 text-[10px] leading-tight ${moreActive || moreOpen ? "active" : ""}`}
+          className={`dock-link min-h-[56px] min-w-0 flex-1 flex-col gap-1 px-1.5 text-[11px] leading-tight ${moreActive || moreOpen ? "active" : ""}`}
           aria-expanded={moreOpen}
           aria-controls="more-menu"
           aria-label="More sections"
           onClick={() => setMoreOpen((o) => !o)}
         >
-          <LayoutGrid size={20} strokeWidth={moreActive || moreOpen ? 2.1 : 1.9} aria-hidden />
-          <span className="mt-0.5">More</span>
+          <LayoutGrid size={21} strokeWidth={moreActive || moreOpen ? 2.1 : 1.9} aria-hidden />
+          <span>More</span>
         </button>
       </nav>
 

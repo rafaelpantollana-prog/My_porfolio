@@ -52,16 +52,8 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
   return (
     <>
       {/* ── Hero: full-bleed portrait, soft gradient, content right ──── */}
-      <section className="relative isolate overflow-hidden bg-transparent md:flex md:min-h-svh md:items-end md:bg-[#142B45]" aria-label="Introduction">
-        <div className="pointer-events-none absolute inset-0 z-0 md:hidden" aria-hidden>
-          <img
-            src={PROFILE.photo}
-            alt=""
-            className="h-full w-full object-cover object-right opacity-20 blur-[2px]"
-          />
-          <div className="absolute inset-0 bg-[#142B45]/80" />
-        </div>
-        <div className="relative z-0 bg-[#0e1a29] md:hidden">
+      <section className="relative isolate overflow-hidden bg-transparent lg:flex lg:min-h-svh lg:items-end lg:bg-[#142B45]" aria-label="Introduction">
+        <div className="relative z-0 bg-[#0e1a29] lg:hidden">
           <img
             src={PROFILE.photo}
             alt=""
@@ -69,17 +61,13 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
             className="block h-auto w-full object-contain"
             loading="eager"
           />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#142B45] via-[#142B45]/45 to-transparent"
-            aria-hidden
-          />
         </div>
         {/* Full-bleed photo with a soft backdrop for the text overlay */}
         <img
           src={PROFILE.photo}
           alt=""
           aria-hidden
-          className="hero-img absolute inset-y-0 left-0 z-0 hidden h-full w-[145%] max-w-none scale-110 object-cover md:block"
+          className="hero-img absolute inset-y-0 left-0 z-0 hidden h-full w-[145%] max-w-none scale-110 object-cover lg:block"
           style={{ filter: "blur(64px) saturate(135%) brightness(.72)" }}
           loading="eager"
         />
@@ -87,12 +75,12 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
           src={PROFILE.photo}
           alt=""
           aria-hidden
-          className="absolute inset-0 z-0 hidden h-full w-full object-cover md:block"
+          className="hero-portrait absolute inset-0 z-0 hidden h-full w-full object-cover lg:block"
           loading="eager"
         />
         {/* Horizontal overlay darkens the copy area and ends at the midpoint. */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-[70%] md:block"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-[70%] lg:block"
           style={{
             background: "linear-gradient(to right, rgba(9,20,34,.78) 0%, rgba(9,20,34,.52) 58%, rgba(9,20,34,0) 86%)",
             backdropFilter: "blur(12px) saturate(135%)",
@@ -102,19 +90,19 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
           }}
           aria-hidden
         />
-        <div className="hero-copy relative z-20 -mt-10 flex w-full justify-start px-5 pb-24 pt-0 md:mx-auto md:mt-0 md:max-w-7xl md:px-8 md:pb-28 md:pt-28 lg:pb-24">
+        <div className="hero-copy relative z-20 -mt-10 flex w-full justify-start px-5 pb-24 pt-0 lg:mx-auto lg:mt-0 lg:max-w-7xl lg:px-8 lg:pb-24 lg:pt-28">
           <Reveal className="min-w-0 w-full basis-full lg:w-auto lg:basis-auto">
-            <div className="hero-copy-panel min-w-0 w-full max-w-[calc(100vw-2.5rem)] rounded-t-[28px] bg-[#142B45]/88 px-1 pt-5 sm:max-w-[560px] sm:px-0 sm:pt-6 md:rounded-none md:bg-transparent md:px-0 md:pt-0 lg:max-w-[620px]">
-              <p className="text-sm font-bold tracking-wide" style={{ color: "#C9D6C2", textShadow: "0 1px 10px rgba(9,20,34,.45)" }}>
+            <div className="hero-copy-panel min-w-0 w-full max-w-[calc(100vw-2.5rem)] rounded-[28px] px-4 pt-5 sm:max-w-[560px] sm:px-4 sm:pt-6 lg:max-w-[620px] lg:rounded-none lg:px-0 lg:pt-0">
+              <p className="text-xs font-bold leading-relaxed tracking-wide sm:text-sm" style={{ color: "#C9D6C2", textShadow: "0 1px 10px rgba(9,20,34,.45)" }}>
                 {PROFILE.location} · Medical Student Portfolio
               </p>
-              <h1 className="serif display mt-3 max-w-full whitespace-normal break-words text-[2.45rem] font-semibold leading-[1.04] sm:mt-4 sm:text-6xl md:mt-4 md:text-6xl lg:mt-7 lg:text-7xl" style={{ color: "#FFFFFF" }}>
+              <h1 className="serif display mt-3 max-w-full whitespace-normal break-words text-[2.15rem] font-semibold leading-[1.08] sm:mt-4 sm:text-[2.75rem] lg:mt-7 lg:text-7xl" style={{ color: "#FFFFFF" }}>
                 {PROFILE.name}
               </h1>
-              <p className="mt-4 w-full max-w-full whitespace-normal break-words text-base font-semibold leading-snug sm:mt-5 sm:max-w-xl sm:text-xl md:text-xl lg:max-w-xl lg:text-2xl xl:whitespace-nowrap" style={{ color: "rgba(248,247,243,.94)" }}>
+              <p className="mt-4 w-full max-w-full whitespace-normal break-words text-[0.95rem] font-semibold leading-[1.45] sm:mt-5 sm:max-w-xl sm:text-lg lg:max-w-xl lg:text-2xl xl:whitespace-nowrap" style={{ color: "rgba(248,247,243,.94)" }}>
                 {PROFILE.title}
               </p>
-              <p className="mt-4 w-full max-w-full break-words text-[15px] leading-relaxed sm:max-w-xl sm:text-base md:mt-4 lg:mt-7 lg:max-w-xl lg:text-lg" style={{ color: "rgba(248,247,243,.80)" }}>
+              <p className="mt-3 w-full max-w-full break-words text-[0.9rem] leading-[1.55] sm:max-w-xl sm:text-base lg:mt-7 lg:max-w-xl lg:text-lg" style={{ color: "rgba(248,247,243,.80)" }}>
                 {PROFILE.intro}
               </p>
               <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:mt-7 lg:mt-9">
