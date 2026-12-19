@@ -47,12 +47,43 @@ body { background: var(--bg); color: var(--ink2); font-family: var(--font-sans);
 /* Frosted-glass hero panel over the full-bleed portrait */
 /* Blurred backdrop uses a slight crop so its soft subject glow sits behind the sharp portrait. */
 .hero-img { object-position: 0% 10%; }
+.hero-copy-panel { min-width: 0; }
+@media (max-width: 47.99rem) {
+  .hero-copy { width: 100%; max-width: 100%; }
+  .hero-copy-panel { width: min(100%, calc(100vw - 2.5rem)); max-width: 100%; overflow-wrap: anywhere; }
+  .hero-copy-panel h1,
+  .hero-copy-panel p { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}
 .frost-panel {
   background: rgba(255,255,255,.58);
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   border: 1px solid rgba(255,255,255,.65);
   box-shadow: 0 24px 60px -20px rgba(10,25,45,.45), inset 0 1px 0 rgba(255,255,255,.75);
+}
+
+/* Subtle campus/clinical atmosphere behind the editorial sections. */
+.site-backdrop {
+  position: absolute;
+  width: clamp(280px, 34vw, 560px);
+  height: clamp(220px, 31vh, 380px);
+  border-radius: 38px;
+  background-position: center;
+  background-size: cover;
+  opacity: .065;
+  filter: saturate(.7) contrast(.9) blur(1.5px);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+.site-backdrop-one { top: 13vh; left: -10vw; transform: rotate(-5deg); }
+.site-backdrop-two { top: 34vh; right: -11vw; transform: rotate(5deg); }
+.site-backdrop-three { top: 59vh; left: -9vw; transform: rotate(4deg); }
+.site-backdrop-four { top: 78vh; right: -10vw; transform: rotate(-4deg); }
+[data-theme="dark"] .site-backdrop {
+  opacity: .095;
+  filter: saturate(.45) contrast(.85) brightness(.65) blur(1.5px);
+  mix-blend-mode: screen;
 }
 [data-theme="dark"] .frost-panel {
   background: rgba(13,25,40,.58);

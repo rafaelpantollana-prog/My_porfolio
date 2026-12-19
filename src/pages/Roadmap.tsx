@@ -60,7 +60,7 @@ export default function RoadmapPage() {
                 <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>Overall roadmap completion</p>
                 <p className="serif tnum mt-1 text-5xl font-semibold" style={{ color: "var(--ink)" }}>{totals.pct}<span className="text-2xl" style={{ color: "var(--muted)" }}>%</span></p>
               </div>
-              <div className="tnum flex gap-6 text-sm" style={{ color: "var(--muted)" }}>
+              <div className="tnum flex flex-wrap gap-x-4 gap-y-1 text-sm" style={{ color: "var(--muted)" }}>
                 <span><strong className="text-base" style={{ color: "var(--ink)" }}>{totals.done}</strong> completed</span>
                 <span><strong className="text-base" style={{ color: "var(--ink)" }}>{totals.prog}</strong> in progress</span>
                 <span><strong className="text-base" style={{ color: "var(--ink)" }}>{totals.all}</strong> milestones</span>
@@ -134,10 +134,10 @@ export default function RoadmapPage() {
                                       aria-label={`Remove milestone: ${ms.text}`} onClick={() => removeMilestone(phase.id, ms.id)}><Trash2 size={16} /></button>
                                   </div>
                                   <div className="mt-3 flex flex-wrap items-center gap-2 pl-7">
-                                    <div className="inline-flex rounded-full border p-0.5" style={{ borderColor: "var(--line)", background: "var(--bg)" }} role="group" aria-label={`Status for ${ms.text}`}>
+                                    <div className="inline-flex max-w-full flex-wrap rounded-full border p-0.5" style={{ borderColor: "var(--line)", background: "var(--bg)" }} role="group" aria-label={`Status for ${ms.text}`}>
                                       {STATUSES.map((s) => (
                                         <button key={s.id} onClick={() => patchMilestone(phase.id, ms.id, { status: s.id })} aria-pressed={ms.status === s.id}
-                                          className="rounded-full px-3 py-1 text-xs font-semibold transition-colors"
+                                          className="rounded-full px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3"
                                           style={ms.status === s.id ? { background: "#142B45", color: "#F8F7F3" } : { color: "var(--muted)" }}>{s.label}</button>
                                       ))}
                                     </div>

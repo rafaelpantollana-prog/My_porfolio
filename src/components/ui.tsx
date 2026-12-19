@@ -25,11 +25,11 @@ export function SampleTag({ children = "Sample — replace" }: { children?: stri
 /* Editorial section header used across the one-page site */
 export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: string; lead?: string; children?: ReactNode }) {
   return (
-    <header className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20 pb-10">
+    <header className="mx-auto max-w-6xl px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-20">
       <Reveal>
         <p className="text-sm font-bold tracking-wide" style={{ color: "var(--accent-soft)" }}>{eyebrow}</p>
         <h2 className="serif display mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold" style={{ color: "var(--ink)" }}>{title}</h2>
-        {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "var(--muted)" }}>{lead}</p>}
+        {lead && <p className="mt-4 max-w-2xl text-base leading-relaxed sm:mt-5 sm:text-lg" style={{ color: "var(--muted)" }}>{lead}</p>}
         {children}
       </Reveal>
     </header>
@@ -49,7 +49,7 @@ export function SectionTitle({ title, sub }: { title: string; sub?: string }) {
 export function Portrait({ className = "", ratio = "aspect-[4/5]" }: { className?: string; ratio?: string }) {
   return (
     <div className={`img-zoom relative ${ratio} rounded-3xl ${className}`} style={{ boxShadow: "var(--shadow)" }}>
-      <img src={PROFILE.photo} alt={`Portrait of ${PROFILE.name}`} className="h-full w-full object-cover object-top rounded-3xl" loading="eager" />
+      <img src={PROFILE.photo} alt={`Portrait of ${PROFILE.name}`} className="h-full w-full object-cover object-right-top rounded-3xl" loading="eager" />
       <div className="pointer-events-none absolute inset-0 rounded-3xl" style={{ boxShadow: "inset 0 0 0 1px var(--line2)" }} />
     </div>
   );

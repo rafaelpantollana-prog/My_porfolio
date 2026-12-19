@@ -46,6 +46,13 @@ const PRIMARY_MOBILE: PageId[] = ["home", "about", "clinical", "research"];
 const MORE_MOBILE: PageId[] = ["cv", "activities", "development", "statement", "roadmap", "contact"];
 const LABELS: Record<PageId, string> = Object.fromEntries(NAV.map((n) => [n.id, n.label])) as Record<PageId, string>;
 
+const BACKDROP_IMAGES = [
+  { src: "/bg1.jpg", className: "site-backdrop site-backdrop-one" },
+  { src: "/bg2.jpg", className: "site-backdrop site-backdrop-two" },
+  { src: "/bg3.jpg", className: "site-backdrop site-backdrop-three" },
+  { src: "/bg4.jpg", className: "site-backdrop site-backdrop-four" },
+];
+
 function hashRaw(): string {
   return window.location.hash.replace(/^#\/?/, "");
 }
@@ -145,7 +152,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="relative min-h-screen">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
+        {BACKDROP_IMAGES.map((image) => (
+          <div
+            key={image.src}
+            className={image.className}
+            style={{ backgroundImage: `url("${image.src}")` }}
+          />
+        ))}
+      </div>
+
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:px-3 focus:py-2" style={{ background: "#142B45", color: "#F8F7F3" }}>Skip to content</a>
 
       {/* Theme toggle — floating frosted chip (the top bar is gone) */}
@@ -160,7 +177,7 @@ export default function App() {
       </button>
 
       {/* ── One scroll: all sections stacked ── */}
-      <main id="main">
+      <main id="main" className="relative z-10">
         {SECTIONS.map((section, i) => (
           <section
             key={section.id}
@@ -175,7 +192,7 @@ export default function App() {
       </main>
 
       {/* ── Footer (extra bottom padding clears the floating dock) ── */}
-      <footer className="pb-24 sm:pb-28" style={{ background: "#142B45", color: "#c7d3e0" }}>
+      <footer className="relative z-10 pb-24 sm:pb-28" style={{ background: "#142B45", color: "#c7d3e0" }}>
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="serif text-xl font-semibold text-white">John Rafael E. Pantollana</p>

@@ -52,13 +52,34 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
   return (
     <>
       {/* ── Hero: full-bleed portrait, soft gradient, content right ──── */}
-      <section className="relative isolate flex min-h-[94svh] items-end overflow-hidden" aria-label="Introduction">
+      <section className="relative isolate overflow-hidden bg-transparent md:flex md:min-h-svh md:items-end md:bg-[#142B45]" aria-label="Introduction">
+        <div className="pointer-events-none absolute inset-0 z-0 md:hidden" aria-hidden>
+          <img
+            src={PROFILE.photo}
+            alt=""
+            className="h-full w-full object-cover object-right opacity-20 blur-[2px]"
+          />
+          <div className="absolute inset-0 bg-[#142B45]/80" />
+        </div>
+        <div className="relative z-0 bg-[#0e1a29] md:hidden">
+          <img
+            src={PROFILE.photo}
+            alt=""
+            aria-hidden
+            className="block h-auto w-full object-contain"
+            loading="eager"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#142B45] via-[#142B45]/45 to-transparent"
+            aria-hidden
+          />
+        </div>
         {/* Full-bleed photo with a soft backdrop for the text overlay */}
         <img
           src={PROFILE.photo}
           alt=""
           aria-hidden
-          className="hero-img absolute inset-y-0 left-0 z-0 h-full w-[145%] max-w-none scale-110 object-cover"
+          className="hero-img absolute inset-y-0 left-0 z-0 hidden h-full w-[145%] max-w-none scale-110 object-cover md:block"
           style={{ filter: "blur(64px) saturate(135%) brightness(.72)" }}
           loading="eager"
         />
@@ -66,12 +87,12 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
           src={PROFILE.photo}
           alt=""
           aria-hidden
-          className="absolute inset-0 z-0 h-full w-full object-cover"
+          className="absolute inset-0 z-0 hidden h-full w-full object-cover md:block"
           loading="eager"
         />
         {/* Horizontal overlay darkens the copy area and ends at the midpoint. */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[70%]"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-[70%] md:block"
           style={{
             background: "linear-gradient(to right, rgba(9,20,34,.78) 0%, rgba(9,20,34,.52) 58%, rgba(9,20,34,0) 86%)",
             backdropFilter: "blur(12px) saturate(135%)",
@@ -81,36 +102,36 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
           }}
           aria-hidden
         />
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl justify-start px-5 pb-28 pt-28 sm:px-8 lg:pb-24">
+        <div className="hero-copy relative z-20 -mt-10 flex w-full justify-start px-5 pb-24 pt-0 md:mx-auto md:mt-0 md:max-w-7xl md:px-8 md:pb-28 md:pt-28 lg:pb-24">
           <Reveal className="min-w-0 w-full basis-full lg:w-auto lg:basis-auto">
-            <div className="min-w-0 w-full max-w-[calc(100vw-2.5rem)] sm:max-w-[560px] lg:max-w-[620px]">
+            <div className="hero-copy-panel min-w-0 w-full max-w-[calc(100vw-2.5rem)] rounded-t-[28px] bg-[#142B45]/88 px-1 pt-5 sm:max-w-[560px] sm:px-0 sm:pt-6 md:rounded-none md:bg-transparent md:px-0 md:pt-0 lg:max-w-[620px]">
               <p className="text-sm font-bold tracking-wide" style={{ color: "#C9D6C2", textShadow: "0 1px 10px rgba(9,20,34,.45)" }}>
                 {PROFILE.location} · Medical Student Portfolio
               </p>
-              <h1 className="serif display mt-3 text-[42px] font-semibold sm:mt-4 sm:text-6xl lg:mt-7 lg:text-7xl" style={{ color: "#FFFFFF" }}>
+              <h1 className="serif display mt-3 max-w-full whitespace-normal break-words text-[2.45rem] font-semibold leading-[1.04] sm:mt-4 sm:text-6xl md:mt-4 md:text-6xl lg:mt-7 lg:text-7xl" style={{ color: "#FFFFFF" }}>
                 {PROFILE.name}
               </h1>
-              <p className="mt-5 text-lg font-semibold leading-snug sm:text-xl lg:text-2xl xl:whitespace-nowrap" style={{ color: "rgba(248,247,243,.94)" }}>
+              <p className="mt-4 w-full max-w-full whitespace-normal break-words text-base font-semibold leading-snug sm:mt-5 sm:max-w-xl sm:text-xl md:text-xl lg:max-w-xl lg:text-2xl xl:whitespace-nowrap" style={{ color: "rgba(248,247,243,.94)" }}>
                 {PROFILE.title}
               </p>
-              <p className="mt-4 text-base leading-relaxed lg:mt-7 lg:text-lg" style={{ color: "rgba(248,247,243,.80)" }}>
+              <p className="mt-4 w-full max-w-full break-words text-[15px] leading-relaxed sm:max-w-xl sm:text-base md:mt-4 lg:mt-7 lg:max-w-xl lg:text-lg" style={{ color: "rgba(248,247,243,.80)" }}>
                 {PROFILE.intro}
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 lg:mt-9">
-                <button type="button" className="btn hero-btn btn-primary lg:px-6 lg:text-base" style={{ background: "#F8F7F3", color: "#142B45", borderColor: "#F8F7F3" }} onClick={() => navigate("about")}>
+              <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:mt-7 lg:mt-9">
+                <button type="button" className="btn hero-btn btn-primary w-full justify-center sm:w-auto lg:px-6 lg:text-base" style={{ background: "#F8F7F3", color: "#142B45", borderColor: "#F8F7F3" }} onClick={() => navigate("about")}>
                   Explore My Portfolio
                   <ArrowRight size={17} aria-hidden />
                 </button>
                 <button
                   type="button"
-                  className="btn hero-btn lg:px-6 lg:text-base"
+                  className="btn hero-btn w-full justify-center sm:w-auto lg:px-6 lg:text-base"
                   style={{ color: "#FFFFFF", border: "1px solid rgba(255,255,255,.45)", background: "rgba(255,255,255,.10)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
                   onClick={() => navigate("cv")}
                 >
                   View Curriculum Vitae
                 </button>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 border-t pt-5 text-sm font-semibold sm:mt-8 lg:mt-12 lg:text-base" style={{ color: "rgba(248,247,243,.68)", borderColor: "rgba(255,255,255,.25)" }}>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-5 text-sm font-semibold sm:mt-8 sm:gap-x-5 lg:mt-12 lg:text-base" style={{ color: "rgba(248,247,243,.68)", borderColor: "rgba(255,255,255,.25)" }}>
                 <span>{PROFILE.school}</span>
                 <span aria-hidden>·</span>
                 <span>{PROFILE.location}</span>
