@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUp, FileText, FlaskConical, House, LayoutGrid, Linkedin, Mail, Map,
@@ -68,15 +68,34 @@ export default function App() {
   const [dark, setDark] = useState(() => { try { return localStorage.getItem("rafael-theme") === "dark"; } catch { return false; } });
   const [showTop, setShowTop] = useState(false);
   const reduce = useReducedMotion();
+  const scrollLockRef = useRef<PageId | null>(null);
+  const scrollUnlockTimerRef = useRef<number | null>(null);
+
+  const finishScrollLock = useCallback(() => {
+    const pending = scrollLockRef.current;
+    scrollLockRef.current = null;
+    if (scrollUnlockTimerRef.current !== null) {
+      window.clearTimeout(scrollUnlockTimerRef.current);
+      scrollUnlockTimerRef.current = null;
+    }
+    if (pending) setActive(pending);
+  }, []);
 
   /* Scroll to a section (used by the dock, footer, and in-page buttons). */
   const navigate = useCallback((id: string) => {
     const next = NAV.some((n) => n.id === id) ? (id as PageId) : "home";
     setMoreOpen(false);
     setActive(next);
+    if (reduce) {
+      scrollLockRef.current = null;
+    } else {
+      scrollLockRef.current = next;
+      if (scrollUnlockTimerRef.current !== null) window.clearTimeout(scrollUnlockTimerRef.current);
+      scrollUnlockTimerRef.current = window.setTimeout(finishScrollLock, 850);
+    }
     document.getElementById(next)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     try { window.history.pushState(null, "", `#${next}`); } catch { /* sandboxed frame */ }
-  }, [reduce]);
+  }, [finishScrollLock, reduce]);
 
   /* Always start at Home on a fresh load, even if the previous section left a hash in the URL. */
   useEffect(() => {
@@ -92,6 +111,13 @@ export default function App() {
       .filter((el): el is HTMLElement => el !== null);
     const obs = new IntersectionObserver(
       (entries) => {
+        const pending = scrollLockRef.current;
+        if (pending) {
+          if (entries.some((entry) => entry.isIntersecting && entry.target.id === pending)) {
+            finishScrollLock();
+          }
+          return;
+        }
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActive(entry.target.id as PageId);
         });
@@ -101,6 +127,13 @@ export default function App() {
     sections.forEach((s) => obs.observe(s));
 
     const onScroll = () => setShowTop(window.scrollY > 700);
+    const onScrollEnd = () => {
+      const pending = scrollLockRef.current;
+      if (!pending) return;
+      const target = document.getElementById(pending);
+      if (target && Math.abs(target.getBoundingClientRect().top) > 12) return;
+      finishScrollLock();
+    };
     const onHash = () => {
       const id = idFromHash();
       if (id) setActive(id);
@@ -109,13 +142,16 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMoreOpen(false); };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd);
     window.addEventListener("hashchange", onHash);
     window.addEventListener("keydown", onKey);
     return () => {
       obs.disconnect();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scrollend", onScrollEnd);
       window.removeEventListener("hashchange", onHash);
       window.removeEventListener("keydown", onKey);
+      if (scrollUnlockTimerRef.current !== null) window.clearTimeout(scrollUnlockTimerRef.current);
     };
   }, []);
 
@@ -125,6 +161,15 @@ export default function App() {
   }, [dark]);
 
   const moreActive = MORE_MOBILE.includes(active);
+
+  const activeIndicator = (layoutId: string) => (
+    <motion.span
+      layoutId={layoutId}
+      className="dock-link-indicator"
+      transition={reduce ? { duration: 0.01 } : { type: "spring", bounce: 0, duration: 0.22 }}
+      aria-hidden
+    />
+  );
 
   const dockButton = (id: PageId) => {
     const Icon = ICONS[id];
@@ -138,6 +183,7 @@ export default function App() {
         title={LABELS[id]}
         onClick={() => navigate(id)}
       >
+        {isActive && activeIndicator("desktop-dock-active")}
         <Icon size={19} strokeWidth={isActive ? 2.1 : 1.9} aria-hidden />
         <span
           aria-hidden
@@ -253,6 +299,7 @@ export default function App() {
                       aria-current={active === id ? "true" : undefined}
                       onClick={() => navigate(id)}
                     >
+                      {active === id && activeIndicator("mobile-more-active")}
                       {(() => { const Icon = ICONS[id]; return <Icon size={18} aria-hidden />; })()}
                       <span className="ml-1.5">{SHORT[id]}</span>
                     </button>
@@ -282,6 +329,7 @@ export default function App() {
               aria-label={LABELS[id]}
               onClick={() => navigate(id)}
             >
+              {isActive && activeIndicator("mobile-dock-active")}
               <Icon size={21} strokeWidth={isActive ? 2.1 : 1.9} aria-hidden />
               <span>{SHORT[id]}</span>
             </button>
@@ -295,6 +343,7 @@ export default function App() {
           aria-label="More sections"
           onClick={() => setMoreOpen((o) => !o)}
         >
+          {(moreActive || moreOpen) && activeIndicator("mobile-dock-active")}
           <LayoutGrid size={21} strokeWidth={moreActive || moreOpen ? 2.1 : 1.9} aria-hidden />
           <span>More</span>
         </button>

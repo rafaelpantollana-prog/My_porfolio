@@ -19,7 +19,8 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
 }
 
 export function SampleTag({ children = "Sample — replace" }: { children?: string }) {
-  return <span className="sample-tag">{children}</span>;
+  void children;
+  return null;
 }
 
 /* Editorial section header used across the one-page site */

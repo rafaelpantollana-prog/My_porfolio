@@ -92,20 +92,20 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
         />
         <div className="hero-copy relative z-20 -mt-10 flex w-full justify-start px-5 pb-24 pt-0 lg:mx-auto lg:mt-0 lg:max-w-7xl lg:px-8 lg:pb-24 lg:pt-28">
           <Reveal className="min-w-0 w-full basis-full lg:w-auto lg:basis-auto">
-            <div className="hero-copy-panel min-w-0 w-full max-w-[calc(100vw-2.5rem)] rounded-[28px] px-4 pt-5 sm:max-w-[560px] sm:px-4 sm:pt-6 lg:max-w-[620px] lg:rounded-none lg:px-0 lg:pt-0">
-              <p className="text-xs font-bold leading-relaxed tracking-wide sm:text-sm" style={{ color: "#C9D6C2", textShadow: "0 1px 10px rgba(9,20,34,.45)" }}>
+            <div className="hero-copy-panel min-w-0 w-full max-w-[calc(100vw-2.5rem)] rounded-[30px] px-4 pb-5 pt-5 sm:max-w-[560px] sm:px-5 sm:pb-6 sm:pt-6 lg:max-w-[620px] lg:rounded-none lg:px-0 lg:pb-0 lg:pt-0">
+              <p className="text-xs font-bold leading-relaxed tracking-[0.02em] sm:text-sm" style={{ color: "#C9D6C2", textShadow: "0 1px 10px rgba(9,20,34,.45)" }}>
                 {PROFILE.location} · Medical Student Portfolio
               </p>
-              <h1 className="serif display mt-3 max-w-full whitespace-normal break-words text-[2.15rem] font-semibold leading-[1.08] sm:mt-4 sm:text-[2.75rem] lg:mt-7 lg:text-7xl" style={{ color: "#FFFFFF" }}>
+              <h1 className="serif display mt-3 max-w-full whitespace-normal break-words text-[2.15rem] font-semibold leading-[1.05] tracking-[-0.025em] sm:mt-4 sm:text-[2.75rem] lg:mt-7 lg:text-7xl" style={{ color: "#FFFFFF" }}>
                 {PROFILE.name}
               </h1>
-              <p className="mt-4 w-full max-w-full whitespace-normal break-words text-[0.95rem] font-semibold leading-[1.45] sm:mt-5 sm:max-w-xl sm:text-lg lg:max-w-xl lg:text-2xl xl:whitespace-nowrap" style={{ color: "rgba(248,247,243,.94)" }}>
+              <p className="mt-5 w-full max-w-full whitespace-normal break-words text-[0.95rem] font-semibold leading-[1.45] tracking-[-0.01em] sm:max-w-xl sm:text-lg lg:max-w-xl lg:text-2xl xl:whitespace-nowrap" style={{ color: "rgba(248,247,243,.94)" }}>
                 {PROFILE.title}
               </p>
-              <p className="mt-3 w-full max-w-full break-words text-[0.9rem] leading-[1.55] sm:max-w-xl sm:text-base lg:mt-7 lg:max-w-xl lg:text-lg" style={{ color: "rgba(248,247,243,.80)" }}>
+              <p className="mt-4 w-full max-w-full break-words text-[0.9rem] leading-[1.6] tracking-[-0.005em] sm:max-w-xl sm:text-base lg:mt-7 lg:max-w-xl lg:text-lg" style={{ color: "rgba(248,247,243,.82)" }}>
                 {PROFILE.intro}
               </p>
-              <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:mt-7 lg:mt-9">
+              <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:mt-8 lg:mt-9">
                 <button type="button" className="btn hero-btn btn-primary w-full justify-center sm:w-auto lg:px-6 lg:text-base" style={{ background: "#F8F7F3", color: "#142B45", borderColor: "#F8F7F3" }} onClick={() => navigate("about")}>
                   Explore My Portfolio
                   <ArrowRight size={17} aria-hidden />
@@ -119,7 +119,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
                   View Curriculum Vitae
                 </button>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-5 text-sm font-semibold sm:mt-8 sm:gap-x-5 lg:mt-12 lg:text-base" style={{ color: "rgba(248,247,243,.68)", borderColor: "rgba(255,255,255,.25)" }}>
+              <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-5 text-sm font-semibold sm:mt-8 sm:gap-x-5 lg:mt-12 lg:text-base" style={{ color: "rgba(248,247,243,.72)", borderColor: "rgba(255,255,255,.25)" }}>
                 <span>{PROFILE.school}</span>
                 <span aria-hidden>·</span>
                 <span>{PROFILE.location}</span>
