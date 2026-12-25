@@ -1,54 +1,68 @@
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  FlaskConical,
   GraduationCap,
-  Map,
-  Stethoscope,
-  TrendingUp,
+  X,
   type LucideIcon,
 } from "lucide-react";
-import { JOURNEY, PROFILE } from "../data/content";
-import { Reveal, SampleTag, SectionTitle, Shell } from "../components/ui";
+import { PROFILE } from "../data/content";
+import { Reveal, SectionTitle, Shell } from "../components/ui";
+import AboutPage from "./About";
+import CvPage from "./Cv";
 
 type Featured = {
   title: string;
   description: string;
   target: string;
   icon: LucideIcon;
+  Component: ComponentType<{ navigate: (id: string) => void }>;
 };
 
 const FEATURED: Featured[] = [
-  {
-    title: "Clinical Experience",
-    description:
-      "Rotations, bedside learning, and the slow accumulation of clinical judgment — case by case, patient by patient.",
-    target: "clinical",
-    icon: Stethoscope,
-  },
-  {
-    title: "Research & Publications",
-    description:
-      "Reading evidence critically and learning to contribute to it, from first questions to finished manuscripts.",
-    target: "research",
-    icon: FlaskConical,
-  },
   {
     title: "Academic Achievements",
     description:
       "Education, distinctions, and certifications, documented plainly and in order on the curriculum vitae.",
     target: "cv",
     icon: GraduationCap,
-  },
-  {
-    title: "Professional Development",
-    description:
-      "Skills pursued deliberately between rotations — communication, documentation, and reflective practice.",
-    target: "development",
-    icon: TrendingUp,
+    Component: CvPage,
   },
 ];
 
 export default function HomePage({ navigate }: { navigate: (id: string) => void }) {
+  const [open, setOpen] = useState<Featured | null>(null);
+  const reduce = useReducedMotion();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const closePopup = () => {
+    setOpen(null);
+    triggerRef.current?.focus();
+  };
+
+  /* Links inside a popped-up section leave the popup, then scroll as usual. */
+  const popupNavigate = (id: string) => {
+    setOpen(null);
+    navigate(id);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      triggerRef.current?.focus();
+    };
+  }, [open]);
+
+  const OpenIcon = open?.icon;
+
   return (
     <>
       {/* ── Hero: full-bleed portrait, soft gradient, content right ──── */}
@@ -100,25 +114,11 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
                 {PROFILE.name}
               </h1>
               <p className="mt-5 w-full max-w-full whitespace-normal break-words text-[0.95rem] font-semibold leading-[1.45] tracking-[-0.01em] sm:max-w-xl sm:text-lg lg:max-w-xl lg:text-2xl xl:whitespace-nowrap" style={{ color: "rgba(248,247,243,.94)" }}>
-                {PROFILE.title}
+                {PROFILE.title.replace(/\s*\|\s*Research Enthusiast$/, "")}
               </p>
               <p className="mt-4 w-full max-w-full break-words text-[0.9rem] leading-[1.6] tracking-[-0.005em] sm:max-w-xl sm:text-base lg:mt-7 lg:max-w-xl lg:text-lg" style={{ color: "rgba(248,247,243,.82)" }}>
                 {PROFILE.intro}
               </p>
-              <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:mt-8 lg:mt-9">
-                <button type="button" className="btn hero-btn btn-primary w-full justify-center sm:w-auto lg:px-6 lg:text-base" style={{ background: "#F8F7F3", color: "#142B45", borderColor: "#F8F7F3" }} onClick={() => navigate("about")}>
-                  Explore My Portfolio
-                  <ArrowRight size={17} aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  className="btn hero-btn w-full justify-center sm:w-auto lg:px-6 lg:text-base"
-                  style={{ color: "#FFFFFF", border: "1px solid rgba(255,255,255,.45)", background: "rgba(255,255,255,.10)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
-                  onClick={() => navigate("cv")}
-                >
-                  View Curriculum Vitae
-                </button>
-              </div>
               <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-5 text-sm font-semibold sm:mt-8 sm:gap-x-5 lg:mt-12 lg:text-base" style={{ color: "rgba(248,247,243,.72)", borderColor: "rgba(255,255,255,.25)" }}>
                 <span>{PROFILE.school}</span>
                 <span aria-hidden>·</span>
@@ -130,41 +130,18 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
 
       </section>
 
-      <Shell>
-
-      {/* ── Professional snapshot ────────────────────────────────────── */}
-      <section id="professional-snapshot" className="pt-20 sm:pt-24" aria-labelledby="snapshot-heading">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <SectionTitle
-            title="Professional Snapshot"
-            sub="The essentials, in one place — current role, field, focus, and goal."
-          />
-          <SampleTag>Editable profile</SampleTag>
-        </div>
-        <Reveal>
-          <dl className="panel divide-hair overflow-hidden px-6 sm:px-8" style={{ borderRadius: 20 }}>
-            {PROFILE.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="grid gap-1 py-5 sm:grid-cols-[220px_1fr] sm:items-baseline sm:gap-6"
-              >
-                <dt className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-                  {stat.label}
-                </dt>
-                <dd className="serif text-xl font-semibold" style={{ color: "var(--ink)" }}>
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+      {/* ── About Me: immediately after the hero ─────────────────────── */}
+      <section id="about" aria-label="About Me" className="border-t" style={{ borderColor: "var(--line2)" }}>
+        <AboutPage navigate={navigate} />
       </section>
+
+      <Shell>
 
       {/* ── Featured sections ────────────────────────────────────────── */}
       <section className="pt-20 sm:pt-24" aria-labelledby="featured-heading">
         <SectionTitle
           title="Featured Sections"
-          sub="Four doors into the portfolio — clinical work, inquiry, academics, and growth."
+          sub="Education, distinctions, and certifications, documented on the curriculum vitae."
         />
         <div className="grid gap-5 sm:grid-cols-2">
           {FEATURED.map((item, i) => {
@@ -173,9 +150,11 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
               <Reveal key={item.target} delay={i * 0.06}>
                 <button
                   type="button"
-                  onClick={() => navigate(item.target)}
+                  onClick={(e) => { triggerRef.current = e.currentTarget; setOpen(item); }}
                   className="panel card-hover group block h-full w-full px-6 py-7 text-left sm:px-8"
-                  aria-label={`Go to ${item.title}`}
+                  aria-label={`Open ${item.title}`}
+                  aria-haspopup="dialog"
+                  aria-expanded={open?.target === item.target}
                 >
                   <span
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full"
@@ -193,7 +172,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
                     className="mt-5 inline-flex items-center gap-2 text-sm font-bold"
                     style={{ color: "var(--accent)" }}
                   >
-                    Enter section
+                    View
                     <ArrowRight
                       size={16}
                       aria-hidden
@@ -207,91 +186,70 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
         </div>
       </section>
 
-      {/* ── The journey so far ───────────────────────────────────────── */}
-      <section className="pt-20 sm:pt-24" aria-labelledby="journey-heading">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <SectionTitle
-            title="The Journey So Far"
-            sub="A preview of the path — foundations first, then the bedside, the library, and the community."
-          />
-          <SampleTag>Sample timeline</SampleTag>
-        </div>
-        <Reveal>
-          <ol className="relative ml-2 space-y-10 border-l pl-8 sm:pl-10" style={{ borderColor: "var(--line)" }}>
-            {JOURNEY.map((step) => (
-              <li key={step.title} className="relative">
-                <span
-                  className="absolute -left-8 top-1.5 h-3 w-3 -translate-x-[6.5px] rounded-full sm:-left-10"
-                  style={{ background: "var(--sage)", boxShadow: "0 0 0 4px var(--bg)" }}
-                  aria-hidden
-                />
-                <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--accent-soft)" }}>
-                  {step.when}
-                </p>
-                <h3 className="serif mt-1 text-xl font-semibold sm:text-2xl" style={{ color: "var(--ink)" }}>
-                  {step.title}
-                </h3>
-                <p className="mt-1.5 max-w-2xl leading-relaxed" style={{ color: "var(--muted)" }}>
-                  {step.d}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-      </section>
+      </Shell>
 
-      {/* ── Manifesto ────────────────────────────────────────────────── */}
-      <section className="pt-24 sm:pt-32" aria-label="Guiding values">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold tracking-wide" style={{ color: "var(--accent-soft)" }}>
-              Guiding Principle
-            </p>
-            <blockquote className="serif display mt-6 text-3xl font-semibold leading-snug sm:text-4xl lg:text-[2.75rem]" style={{ color: "var(--ink)" }}>
-              &ldquo;Driven by curiosity, grounded in compassion, and committed to
-              lifelong learning.&rdquo;
-            </blockquote>
-            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed" style={{ color: "var(--muted)" }}>
-              Those three commitments shape every page that follows: how cases are
-              approached, how evidence is weighed, and how feedback is received. Medicine
-              is learned over a career — this portfolio is where that learning is kept
-              honest, in public, one entry at a time.
-            </p>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ── Closing CTA band ─────────────────────────────────────────── */}
-      <section className="pt-20 sm:pt-24" aria-labelledby="roadmap-cta-heading">
-        <Reveal>
-          <div
-            className="rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16"
-            style={{ background: "#142B45" }}
+      {/* ── Featured pop-up: the section's own content, in a dialog ──── */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="print:hidden fixed inset-0 z-[80] flex"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0.1 : 0.2 }}
           >
-            <p className="text-sm font-bold tracking-wide" style={{ color: "#A6B5A0" }}>
-              Where this is headed
-            </p>
-            <h2 id="roadmap-cta-heading" className="serif display mx-auto mt-4 max-w-2xl text-3xl font-semibold text-white sm:text-4xl">
-              Start with the roadmap
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-relaxed" style={{ color: "rgba(248,247,243,.78)" }}>
-              From medical school to licensure, residency, and a career of service —
-              the whole route, laid out phase by phase.
-            </p>
             <button
               type="button"
-              className="btn btn-primary mt-8"
-              style={{ background: "#F8F7F3", color: "#142B45", borderColor: "#F8F7F3" }}
-              onClick={() => navigate("roadmap")}
+              aria-label="Close"
+              className="absolute inset-0 cursor-default bg-[#0e1a29]/70 backdrop-blur-[14px]"
+              onClick={closePopup}
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="featured-popup-title"
+              className="relative m-auto flex h-[94dvh] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[24px] sm:h-[92dvh] sm:w-[min(64rem,calc(100vw-3rem))]"
+              style={{ background: "var(--bg)", boxShadow: "0 32px 80px -24px rgba(9,20,34,.5)" }}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.99 }}
+              transition={reduce ? { duration: 0.1 } : { type: "spring", bounce: 0, duration: 0.35 }}
             >
-              <Map size={17} aria-hidden />
-              Start with the roadmap
-              <ArrowRight size={16} aria-hidden />
-            </button>
-          </div>
-        </Reveal>
-      </section>
-      </Shell>
+              <div
+                className="glass sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3 sm:px-6"
+                style={{ borderColor: "var(--line2)" }}
+              >
+                <p className="flex min-w-0 items-center gap-2.5">
+                  {OpenIcon && (
+                    <span
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                      style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--accent)" }}
+                    >
+                      <OpenIcon size={15} aria-hidden />
+                    </span>
+                  )}
+                  <span id="featured-popup-title" className="serif truncate text-lg font-semibold" style={{ color: "var(--ink)" }}>
+                    {open.title}
+                  </span>
+                </p>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={closePopup}
+                  aria-label={`Close ${open.title}`}
+                  className="glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-transform active:scale-95"
+                  style={{ borderColor: "var(--line2)", color: "var(--ink)" }}
+                >
+                  <X size={18} aria-hidden />
+                </button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <open.Component navigate={popupNavigate} />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

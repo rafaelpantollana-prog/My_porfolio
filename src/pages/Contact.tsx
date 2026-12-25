@@ -260,7 +260,6 @@ export default function ContactPage({ navigate }: { navigate: (id: string) => vo
             </blockquote>
             <figcaption className="mt-5 flex flex-wrap justify-center gap-3">
               <button type="button" className="btn btn-ghost" onClick={() => navigate("home")}>Back to home</button>
-              <button type="button" className="btn btn-ghost" onClick={() => navigate("research")}>See research</button>
             </figcaption>
           </figure>
         </Reveal>

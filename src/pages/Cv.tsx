@@ -1,10 +1,37 @@
-import { useState } from "react";
-import { Check, Copy, FileText, Printer } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Check, ChevronDown, Copy, Printer } from "lucide-react";
 import { CV_SECTIONS, PROFILE } from "../data/content";
-import { PageHero, Reveal, SampleTag, SectionTitle, Shell } from "../components/ui";
+import { PageHero, Reveal, SampleTag, Shell } from "../components/ui";
 
 export default function CvPage({ navigate }: { navigate: (id: string) => void }) {
   const [copied, setCopied] = useState(false);
+  const [open, setOpen] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(CV_SECTIONS.map((s) => [s.id, true])),
+  );
+  const reduce = useReducedMotion();
+  const openBeforePrint = useRef<Record<string, boolean> | null>(null);
+
+  // Closed sections are unmounted, so expand everything for printing, then restore.
+  useEffect(() => {
+    const allOpen = () => Object.fromEntries(CV_SECTIONS.map((s) => [s.id, true]));
+    const beforePrint = () => {
+      setOpen((prev) => {
+        openBeforePrint.current = prev;
+        return allOpen();
+      });
+    };
+    const afterPrint = () => {
+      if (openBeforePrint.current) setOpen(openBeforePrint.current);
+      openBeforePrint.current = null;
+    };
+    window.addEventListener("beforeprint", beforePrint);
+    window.addEventListener("afterprint", afterPrint);
+    return () => {
+      window.removeEventListener("beforeprint", beforePrint);
+      window.removeEventListener("afterprint", afterPrint);
+    };
+  }, []);
 
   async function copyEmail() {
     try {
@@ -21,7 +48,7 @@ export default function CvPage({ navigate }: { navigate: (id: string) => void })
       <PageHero
         eyebrow="Curriculum Vitae"
         title="Curriculum Vitae"
-        lead={`${PROFILE.name} — ${PROFILE.title}. A concise record of education, clinical experience, research, and skills. Entries marked as sample should be replaced with verified details before sharing.`}
+        lead={`${PROFILE.name} — ${PROFILE.title}. A concise record of education, clinical experience, and research. Entries marked as sample should be replaced with verified details before sharing.`}
       >
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <SampleTag>Sample CV — replace before sharing</SampleTag>
@@ -32,8 +59,48 @@ export default function CvPage({ navigate }: { navigate: (id: string) => void })
       </PageHero>
 
       <Shell>
+        {/* CV sections — accordion, open by default (moved from About) */}
+        <Reveal>
+          <div className="panel divide-hair overflow-hidden">
+            {CV_SECTIONS.map((section) => {
+              const expanded = !!open[section.id];
+              return (
+                <section key={section.id} id={`cv-${section.id}`} className="scroll-mt-20">
+                  <button type="button" aria-expanded={expanded}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                    onClick={() => setOpen((o) => ({ ...o, [section.id]: !o[section.id] }))}>
+                    <span className="serif text-xl font-semibold sm:text-2xl" style={{ color: "var(--ink)" }}>
+                      {section.title}
+                    </span>
+                    <motion.span animate={{ rotate: expanded ? 180 : 0 }}
+                      transition={reduce ? { duration: 0.1 } : { type: "spring", bounce: 0, duration: 0.35 }}
+                      className="shrink-0" style={{ color: "var(--muted)" }} aria-hidden>
+                      <ChevronDown size={18} />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {expanded && (
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+                        transition={reduce ? { duration: 0.1 } : { type: "spring", bounce: 0, duration: 0.4 }} className="overflow-hidden">
+                        <dl className="divide-hair mx-6 border-t pb-2" style={{ borderColor: "var(--line2)" }}>
+                          {section.items.map(([term, value]) => (
+                            <div key={term} className="grid gap-1 py-4 sm:grid-cols-[220px_1fr] sm:gap-6">
+                              <dt className="text-sm font-semibold" style={{ color: "var(--muted)" }}>{term}</dt>
+                              <dd className="text-[15px] leading-relaxed" style={{ color: "var(--ink)" }}>{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </section>
+              );
+            })}
+          </div>
+        </Reveal>
+
         {/* Toolbar — hidden when printing */}
-        <div className="print:hidden">
+        <div className="print:hidden mt-6">
           <Reveal>
             <div className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-3">
@@ -49,61 +116,6 @@ export default function CvPage({ navigate }: { navigate: (id: string) => void })
                 Replace the sample with your real PDF: drop it in{" "}
                 <code className="font-semibold" style={{ color: "var(--ink)" }}>public/cv.pdf</code> and link it here.
               </p>
-            </div>
-          </Reveal>
-
-          {/* Section sub-navigation */}
-          <nav aria-label="CV sections" className="glass sticky top-3 z-20 mt-4 rounded-full border px-3 py-2" style={{ borderColor: "var(--line2)" }}>
-            <ul className="flex flex-wrap items-center gap-x-1 gap-y-1">
-              {CV_SECTIONS.map((section) => (
-                <li key={section.id}>
-                  <a href={`#cv-${section.id}`} className="tag transition-colors hover:text-[var(--ink)]">
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        <div className="mt-10 space-y-8">
-          {CV_SECTIONS.map((section, index) => (
-            <section key={section.id} id={`cv-${section.id}`} className="scroll-mt-20">
-              <Reveal delay={Math.min(index * 0.04, 0.2)}>
-                <div className="panel overflow-hidden">
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 px-6 pt-6 pb-4">
-                    <h2 className="serif text-xl font-semibold sm:text-2xl" style={{ color: "var(--ink)" }}>
-                      {section.title}
-                    </h2>
-                    <SampleTag>Sample — replace</SampleTag>
-                  </div>
-                  <dl className="divide-hair">
-                    {section.items.map(([term, value]) => (
-                      <div key={term} className="grid gap-1 px-6 py-4 sm:grid-cols-[220px_1fr] sm:gap-6">
-                        <dt className="text-sm font-semibold" style={{ color: "var(--muted)" }}>{term}</dt>
-                        <dd className="text-[15px] leading-relaxed" style={{ color: "var(--ink)" }}>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </Reveal>
-            </section>
-          ))}
-        </div>
-
-        <div className="print:hidden mt-12">
-          <SectionTitle
-            title="Continue exploring"
-            sub="The fuller stories behind these headings live on the clinical and research pages."
-          />
-          <Reveal>
-            <div className="flex flex-wrap gap-3">
-              <button type="button" className="btn btn-ghost" onClick={() => navigate("clinical")}>
-                <FileText size={17} aria-hidden /> View clinical journey
-              </button>
-              <button type="button" className="btn btn-ghost" onClick={() => navigate("research")}>
-                View research &amp; publications
-              </button>
             </div>
           </Reveal>
         </div>

@@ -12,7 +12,7 @@ npm run build    # production build -> dist/
 ## Make it yours (all sample content is labelled)
 | What | Where |
 |---|---|
-| Name, email, links, bio, rotations, research, CV, statement… | `src/data/content.ts` — edit the values, every page updates |
+| Name, email, links, bio, rotations, research, CV… | `src/data/content.ts` — edit the values, every page updates |
 | Portrait photo | Replace `public/my_profile.jpg` (file name can stay the same) |
 | Real CV PDF | Drop your PDF at `public/cv.pdf`, then wire the download button on the CV page to `/cv.pdf` |
 | Social links | `PROFILE.linkedin / researchgate / scholar` in `content.ts` |
@@ -24,8 +24,7 @@ present a sample row as a verified accomplishment.
 
 ## Pages
 Home · About Me · Curriculum Vitae · Clinical Journey · Research &
-Publications · Activities & Leadership · Professional Development ·
-Personal Statement · Roadmap · Contact
+Publications · Activities & Leadership · Professional Development · Roadmap · Contact
 
 The Roadmap is interactive: expand phases, set target dates, add notes and
 custom milestones, mark Not started / In progress / Completed. Progress

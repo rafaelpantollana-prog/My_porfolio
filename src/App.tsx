@@ -1,18 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowUp, FileText, FlaskConical, House, LayoutGrid, Linkedin, Mail, Map,
-  Moon, PenLine, Stethoscope, Sun, TrendingUp, User, Users, type LucideIcon,
+  ArrowUp, FileText, House, LayoutGrid, Linkedin, Mail, Map,
+  Moon, Sun, User, type LucideIcon,
 } from "lucide-react";
 import { NAV, PROFILE, type PageId } from "./data/content";
 import HomePage from "./pages/Home";
-import AboutPage from "./pages/About";
 import CvPage from "./pages/Cv";
-import ClinicalPage from "./pages/Clinical";
-import ResearchPage from "./pages/Research";
-import ActivitiesPage from "./pages/Activities";
-import DevelopmentPage from "./pages/Development";
-import StatementPage from "./pages/Statement";
 import RoadmapPage from "./pages/Roadmap";
 import ContactPage from "./pages/Contact";
 
@@ -20,30 +14,22 @@ import ContactPage from "./pages/Contact";
    `navigate(id)` smooth-scrolls to that section instead of swapping pages. */
 const SECTIONS: { id: PageId; label: string; Component: ComponentType<{ navigate: (id: string) => void }> }[] = [
   { id: "home", label: "Home", Component: HomePage },
-  { id: "about", label: "About Me", Component: AboutPage },
   { id: "cv", label: "Curriculum Vitae", Component: CvPage },
-  { id: "clinical", label: "Clinical Journey", Component: ClinicalPage },
-  { id: "research", label: "Research & Publications", Component: ResearchPage },
-  { id: "activities", label: "Activities & Leadership", Component: ActivitiesPage },
-  { id: "development", label: "Professional Development", Component: DevelopmentPage },
-  { id: "statement", label: "Personal Statement", Component: StatementPage },
   { id: "roadmap", label: "Roadmap", Component: RoadmapPage },
   { id: "contact", label: "Contact", Component: ContactPage },
 ];
 
 const SHORT: Record<PageId, string> = {
-  home: "Home", about: "About", cv: "CV", clinical: "Clinical", research: "Research",
-  activities: "Activities", development: "Development", statement: "Statement", roadmap: "Roadmap", contact: "Contact",
+  home: "Home", about: "About", cv: "CV", roadmap: "Roadmap", contact: "Contact",
 };
 
 const ICONS: Record<PageId, LucideIcon> = {
-  home: House, about: User, cv: FileText, clinical: Stethoscope, research: FlaskConical,
-  activities: Users, development: TrendingUp, statement: PenLine, roadmap: Map, contact: Mail,
+  home: House, about: User, cv: FileText, roadmap: Map, contact: Mail,
 };
 
 /* Mobile bottom bar: 4 main tabs + "More" (everything else, incl. Contact). */
-const PRIMARY_MOBILE: PageId[] = ["home", "about", "clinical", "research"];
-const MORE_MOBILE: PageId[] = ["cv", "activities", "development", "statement", "roadmap", "contact"];
+const PRIMARY_MOBILE: PageId[] = ["home", "about", "cv", "roadmap"];
+const MORE_MOBILE: PageId[] = ["contact"];
 const LABELS: Record<PageId, string> = Object.fromEntries(NAV.map((n) => [n.id, n.label])) as Record<PageId, string>;
 
 const BACKDROP_IMAGES = [
@@ -252,13 +238,13 @@ export default function App() {
           <nav aria-label="Footer">
             <p className="text-sm font-bold text-white">Portfolio</p>
             <ul className="mt-3 space-y-2 text-sm">
-              {NAV.slice(0, 5).map((n) => <li key={n.id}><button className="transition-colors hover:text-white" onClick={() => navigate(n.id)}>{n.label}</button></li>)}
+              {NAV.slice(0, 3).map((n) => <li key={n.id}><button className="transition-colors hover:text-white" onClick={() => navigate(n.id)}>{n.label}</button></li>)}
             </ul>
           </nav>
           <nav aria-label="Footer more">
             <p className="text-sm font-bold text-white">More</p>
             <ul className="mt-3 space-y-2 text-sm">
-              {NAV.slice(5).map((n) => <li key={n.id}><button className="transition-colors hover:text-white" onClick={() => navigate(n.id)}>{n.label}</button></li>)}
+              {NAV.slice(3).map((n) => <li key={n.id}><button className="transition-colors hover:text-white" onClick={() => navigate(n.id)}>{n.label}</button></li>)}
             </ul>
           </nav>
         </div>
