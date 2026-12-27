@@ -24,11 +24,11 @@ export function SampleTag({ children = "Sample — replace" }: { children?: stri
 }
 
 /* Editorial section header used across the one-page site */
-export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: string; lead?: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, lead, children }: { eyebrow?: string; title: string; lead?: string; children?: ReactNode }) {
   return (
     <header className="mx-auto max-w-6xl px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-20">
       <Reveal>
-        <p className="text-sm font-bold tracking-wide" style={{ color: "var(--accent-soft)" }}>{eyebrow}</p>
+        {eyebrow && <p className="text-sm font-bold tracking-wide" style={{ color: "var(--accent-soft)" }}>{eyebrow}</p>}
         <h2 className="serif display mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold" style={{ color: "var(--ink)" }}>{title}</h2>
         {lead && <p className="mt-4 max-w-2xl text-base leading-relaxed sm:mt-5 sm:text-lg" style={{ color: "var(--muted)" }}>{lead}</p>}
         {children}

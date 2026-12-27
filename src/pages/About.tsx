@@ -7,7 +7,6 @@ export default function AboutPage({ navigate }: { navigate: (id: string) => void
   return (
     <>
       <PageHero
-        eyebrow="About Me"
         title="About Me"
         lead="Why medicine, why this path — stated plainly, in my own words."
       />

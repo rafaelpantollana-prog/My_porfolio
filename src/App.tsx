@@ -231,7 +231,7 @@ export default function App() {
             <p className="mt-1 text-sm font-semibold" style={{ color: "#8fa8bf" }}>{PROFILE.tagline}</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">Driven by curiosity, grounded in compassion, committed to lifelong learning.</p>
             <div className="mt-5 flex gap-2">
-              <a className="rounded-full border p-2.5 transition-colors hover:bg-white/10" style={{ borderColor: "rgba(255,255,255,.2)" }} href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn (placeholder)"><Linkedin size={17} /></a>
+              <a className="rounded-full border p-2.5 transition-colors hover:bg-white/10" style={{ borderColor: "rgba(255,255,255,.2)" }} href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
               <a className="rounded-full border p-2.5 transition-colors hover:bg-white/10" style={{ borderColor: "rgba(255,255,255,.2)" }} href={`mailto:${PROFILE.email}`} aria-label="Email"><Mail size={17} /></a>
             </div>
           </div>

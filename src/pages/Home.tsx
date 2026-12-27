@@ -9,7 +9,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { PROFILE } from "../data/content";
+import { PROFILE, RESEARCH_PUBLICATION } from "../data/content";
 import { Reveal, SectionTitle, Shell } from "../components/ui";
 import AboutPage from "./About";
 import CvPage from "./Cv";
@@ -21,6 +21,71 @@ type Featured = {
   icon: LucideIcon;
   Component: ComponentType<{ navigate: (id: string) => void }>;
 };
+
+function ResearchPublicationPopup() {
+  // Split the title into two balanced lines; each line is a block span and
+  // the font size below scales with the container (cqw) so the two lines
+  // never wrap further, at any width.
+  const words = RESEARCH_PUBLICATION.title.split(" ");
+  let firstLine = "";
+  for (const word of words) {
+    if (firstLine.length >= RESEARCH_PUBLICATION.title.length / 2) break;
+    firstLine = firstLine ? `${firstLine} ${word}` : word;
+  }
+  const secondLine = RESEARCH_PUBLICATION.title.slice(firstLine.length).trim();
+
+  const logoClass = "flex shrink-0 items-center justify-center";
+
+  return (
+    <div className="research-popup-body mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-10 sm:pb-20 sm:pt-20 lg:px-12">
+      <Reveal>
+        <div className="[container-type:inline-size]">
+        <div className="grid grid-cols-2 items-center gap-x-[3cqw] gap-y-5 [grid-template-areas:'msu_psych'_'title_title'] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:[grid-template-areas:'msu_title_psych']">
+          <span className={`${logoClass} justify-self-start [grid-area:msu]`}>
+            <img
+              src="/msu%20iit%20logo.png"
+              alt="Mindanao State University – Iligan Institute of Technology logo"
+              className="aspect-square w-[13cqw] object-contain"
+              loading="lazy"
+            />
+          </span>
+          <h2
+            className="research-popup-title serif display min-w-0 text-center font-semibold leading-[1.18] text-[3.4cqw] sm:text-[2.3cqw] [grid-area:title]"
+            style={{ color: "var(--ink)" }}
+          >
+            <span className="block">{firstLine}</span>
+            <span className="block">{secondLine}</span>
+          </h2>
+          <span className={`${logoClass} justify-self-end [grid-area:psych]`}>
+            <img
+              src="/psyc%20logo.png"
+              alt="Psychology Society, College of Arts and Social Sciences, MSU-IIT logo"
+              className="aspect-square w-[13cqw] object-contain"
+              loading="lazy"
+            />
+          </span>
+        </div>
+        </div>
+        <div className="research-popup-details mt-12 grid max-w-5xl gap-8 border-t pt-7 sm:grid-cols-[minmax(13rem,.8fr)_minmax(0,1.4fr)] sm:gap-12">
+          <div>
+            <p className="research-popup-label">Recognition</p>
+            <p className="mt-3 text-lg font-semibold sm:text-xl" style={{ color: "var(--ink)" }}>
+              {RESEARCH_PUBLICATION.award}
+            </p>
+          </div>
+          <div>
+            <p className="research-popup-label">Presented at</p>
+            <div className="mt-3 space-y-3 text-base leading-relaxed sm:text-lg" style={{ color: "var(--muted)" }}>
+            {RESEARCH_PUBLICATION.presentedAt.map((venue) => (
+              <p key={venue}>{venue}</p>
+            ))}
+            </div>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
 
 const FEATURED: Featured[] = [
   {
@@ -37,7 +102,7 @@ const FEATURED: Featured[] = [
       "Reading evidence critically and learning to contribute to it, from first questions to finished manuscripts.",
     target: "research",
     icon: FlaskConical,
-    Component: CvPage,
+    Component: ResearchPublicationPopup,
   },
   {
     title: "Academic Achievements",
@@ -131,7 +196,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
           }}
           aria-hidden
         />
-        <div className="hero-copy relative z-20 -mt-10 flex w-full justify-start px-5 pb-24 pt-0 lg:mx-auto lg:mt-0 lg:max-w-7xl lg:px-8 lg:pb-24 lg:pt-28">
+        <div className="hero-copy relative z-20 -mt-10 flex w-full justify-start px-5 pb-6 pt-0 sm:pb-10 lg:mx-auto lg:mt-0 lg:max-w-7xl lg:px-8 lg:pb-24 lg:pt-28">
           <Reveal className="min-w-0 w-full basis-full lg:w-auto lg:basis-auto">
             <div className="hero-copy-panel min-w-0 w-full max-w-[calc(100vw-2.5rem)] rounded-[30px] px-4 pb-5 pt-5 sm:max-w-[560px] sm:px-5 sm:pb-6 sm:pt-6 lg:max-w-[620px] lg:rounded-none lg:px-0 lg:pb-0 lg:pt-0">
               <p className="text-xs font-bold leading-relaxed tracking-[0.02em] sm:text-sm" style={{ color: "#C9D6C2", textShadow: "0 1px 10px rgba(9,20,34,.45)" }}>
@@ -158,7 +223,8 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
       </section>
 
       {/* ── About Me: immediately after the hero ─────────────────────── */}
-      <section id="about" aria-label="About Me" className="border-t" style={{ borderColor: "var(--line2)" }}>
+      <div className="hero-transition" aria-hidden="true" />
+      <section id="about" aria-label="About Me">
         <AboutPage navigate={navigate} />
       </section>
 
@@ -166,10 +232,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
 
       {/* ── Featured sections ────────────────────────────────────────── */}
       <section className="pt-20 sm:pt-24" aria-labelledby="featured-heading">
-        <SectionTitle
-          title="Featured Sections"
-          sub="Four doors into the portfolio — clinical work, inquiry, academics, and growth."
-        />
+        <SectionTitle title="Featured Sections" />
         <div className="grid gap-5 sm:grid-cols-2">
           {FEATURED.map((item, i) => {
             const Icon = item.icon;
@@ -228,28 +291,26 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
             <button
               type="button"
               aria-label="Close"
-              className="absolute inset-0 cursor-default bg-black/70 backdrop-blur-[14px]"
+              className="popup-backdrop absolute inset-0 cursor-default"
               onClick={closePopup}
             />
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="featured-popup-title"
-              className="relative m-auto flex h-[94dvh] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[24px] sm:h-[92dvh] sm:w-[min(64rem,calc(100vw-3rem))]"
-              style={{ background: "var(--bg)", boxShadow: "0 32px 80px -24px rgba(9,20,34,.5)" }}
+              className="popup-dark popup-surface relative m-auto flex h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[26px] sm:w-[min(80rem,calc(100vw-3rem))]"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.99 }}
               transition={reduce ? { duration: 0.1 } : { type: "spring", bounce: 0, duration: 0.35 }}
             >
               <div
-                className="glass sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3 sm:px-6"
-                style={{ borderColor: "var(--line2)" }}
+                className="popup-header sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4"
               >
                 <p className="flex min-w-0 items-center gap-2.5">
                   {OpenIcon && (
                     <span
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
                       style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--accent)" }}
                     >
                       <OpenIcon size={15} aria-hidden />
@@ -264,13 +325,13 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
                   type="button"
                   onClick={closePopup}
                   aria-label={`Close ${open.title}`}
-                  className="glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-transform active:scale-95"
+                  className="glass flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-transform active:scale-95"
                   style={{ borderColor: "var(--line2)", color: "var(--ink)" }}
                 >
                   <X size={18} aria-hidden />
                 </button>
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="popup-scroll min-h-0 flex-1 overflow-y-auto">
                 <open.Component navigate={popupNavigate} />
               </div>
             </motion.div>

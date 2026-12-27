@@ -48,7 +48,7 @@ export default function RoadmapPage() {
 
   return (
     <>
-      <PageHero eyebrow="Medical Career Roadmap" title="From medical student to specialist"
+      <PageHero title="From medical student to specialist"
         lead="A living plan, not a claim of finished work. Click a phase, set target dates, jot notes, and mark milestones as you go — progress saves on this device automatically." />
 
       <Shell>

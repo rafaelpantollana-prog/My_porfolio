@@ -46,7 +46,6 @@ export default function CvPage({ navigate }: { navigate: (id: string) => void })
   return (
     <>
       <PageHero
-        eyebrow="Curriculum Vitae"
         title="Curriculum Vitae"
         lead={`${PROFILE.name} — ${PROFILE.title}. A concise record of education, clinical experience, and research. Entries marked as sample should be replaced with verified details before sharing.`}
       >

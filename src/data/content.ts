@@ -14,7 +14,8 @@ export const PROFILE = {
   phone: "+63 (000) 000-0000", // SAMPLE
   location: "Davao City, Philippines",
   school: "Brokenshire College School of Medicine",
-  linkedin: "#", researchgate: "#", scholar: "#", // TODO: real profile URLs
+  facebook: "https://www.facebook.com/rafael.pantollana",
+  linkedin: "https://www.linkedin.com/in/john-rafael-pantollana-57303b243/",
   photo: "/my_profile-2.jpeg",
   stats: [
     { label: "Current role", value: "3rd yr Medical Student" },
@@ -36,6 +37,15 @@ export const ABOUT = {
   bio: [
     "Medicine is a discipline that demands both scientific understanding and human compassion. My journey toward becoming a physician is driven by the belief that knowledge becomes meaningful when it is used to serve others.",
     "As I continue my medical education, I aim to develop the clinical competence, intellectual curiosity, and professional integrity necessary to contribute meaningfully to patient care and the medical community.",
+  ],
+};
+
+export const RESEARCH_PUBLICATION = {
+  title: "Proximity to Action: How Psychological Distance Moderates the Relationship of Eco-Anxiety and Pro-environmental Behavior",
+  award: "Department Best Thesis Award",
+  presentedAt: [
+    "Presented at 2024I CUNSI — The International Conference on UN SDGs on Social Innovation",
+    "Presented at MSU-IIT 14th Undergraduate Research Colloquium (May 27, 2024)",
   ],
 };
 

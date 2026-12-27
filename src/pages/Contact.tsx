@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import { Check, Copy, FlaskConical, GraduationCap, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { Check, Copy, Facebook, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { PROFILE } from "../data/content";
 import { PageHero, Reveal, SectionTitle, Shell } from "../components/ui";
 
@@ -85,9 +85,8 @@ export default function ContactPage({ navigate }: { navigate: (id: string) => vo
   };
 
   const socials = [
+    { label: "Facebook", detail: "Personal profile", href: PROFILE.facebook, icon: Facebook },
     { label: "LinkedIn", detail: "Professional profile", href: PROFILE.linkedin, icon: Linkedin },
-    { label: "ResearchGate", detail: "Research profile", href: PROFILE.researchgate, icon: FlaskConical },
-    { label: "Google Scholar", detail: "Scholarly citations", href: PROFILE.scholar, icon: GraduationCap },
   ];
 
   const fieldProps = (key: keyof Fields) => ({
@@ -102,17 +101,13 @@ export default function ContactPage({ navigate }: { navigate: (id: string) => vo
 
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title="Contact"
-        lead="Questions, collaboration, or mentorship — send a message, or reach me directly through the channels below."
-      />
+      <PageHero title="Contact" />
       <Shell>
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
           {/* Left: contact panel */}
           <Reveal>
             <div className="panel p-6 sm:p-7">
-              <SectionTitle title="Reach me directly" sub="Email is the fastest route. Profile links are placeholders until real URLs are added." />
+              <SectionTitle title="Reach me directly" sub="Email is the fastest route. You can also reach me through the profiles below." />
 
               <div className="divide-hair">
                 <div className="py-5 first:pt-0">
