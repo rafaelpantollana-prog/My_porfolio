@@ -2,7 +2,10 @@ import { useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  FlaskConical,
   GraduationCap,
+  Stethoscope,
+  TrendingUp,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -21,11 +24,35 @@ type Featured = {
 
 const FEATURED: Featured[] = [
   {
+    title: "Clinical Experience",
+    description:
+      "Rotations, bedside learning, and the slow accumulation of clinical judgment — case by case, patient by patient.",
+    target: "clinical",
+    icon: Stethoscope,
+    Component: CvPage,
+  },
+  {
+    title: "Research & Publications",
+    description:
+      "Reading evidence critically and learning to contribute to it, from first questions to finished manuscripts.",
+    target: "research",
+    icon: FlaskConical,
+    Component: CvPage,
+  },
+  {
     title: "Academic Achievements",
     description:
       "Education, distinctions, and certifications, documented plainly and in order on the curriculum vitae.",
     target: "cv",
     icon: GraduationCap,
+    Component: CvPage,
+  },
+  {
+    title: "Professional Development",
+    description:
+      "Skills pursued deliberately between rotations — communication, documentation, and reflective practice.",
+    target: "development",
+    icon: TrendingUp,
     Component: CvPage,
   },
 ];
@@ -66,8 +93,8 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
   return (
     <>
       {/* ── Hero: full-bleed portrait, soft gradient, content right ──── */}
-      <section className="relative isolate overflow-hidden bg-transparent lg:flex lg:min-h-svh lg:items-end lg:bg-[#142B45]" aria-label="Introduction">
-        <div className="relative z-0 bg-[#0e1a29] lg:hidden">
+      <section className="relative isolate overflow-hidden bg-transparent lg:flex lg:min-h-svh lg:items-end" style={{ background: "var(--hero-bg)" }} aria-label="Introduction">
+        <div className="relative z-0 lg:hidden" style={{ background: "var(--hero-bg)" }}>
           <img
             src={PROFILE.photo}
             alt=""
@@ -96,7 +123,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
         <div
           className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-[70%] lg:block"
           style={{
-            background: "linear-gradient(to right, rgba(9,20,34,.78) 0%, rgba(9,20,34,.52) 58%, rgba(9,20,34,0) 86%)",
+            background: "var(--hero-overlay)",
             backdropFilter: "blur(12px) saturate(135%)",
             WebkitBackdropFilter: "blur(12px) saturate(135%)",
             maskImage: "linear-gradient(to right, black 0%, black 68%, transparent 100%)",
@@ -141,7 +168,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
       <section className="pt-20 sm:pt-24" aria-labelledby="featured-heading">
         <SectionTitle
           title="Featured Sections"
-          sub="Education, distinctions, and certifications, documented on the curriculum vitae."
+          sub="Four doors into the portfolio — clinical work, inquiry, academics, and growth."
         />
         <div className="grid gap-5 sm:grid-cols-2">
           {FEATURED.map((item, i) => {
@@ -201,7 +228,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
             <button
               type="button"
               aria-label="Close"
-              className="absolute inset-0 cursor-default bg-[#0e1a29]/70 backdrop-blur-[14px]"
+              className="absolute inset-0 cursor-default bg-black/70 backdrop-blur-[14px]"
               onClick={closePopup}
             />
             <motion.div

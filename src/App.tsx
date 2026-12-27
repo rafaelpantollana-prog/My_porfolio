@@ -195,7 +195,7 @@ export default function App() {
         ))}
       </div>
 
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:px-3 focus:py-2" style={{ background: "#142B45", color: "#F8F7F3" }}>Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:px-3 focus:py-2" style={{ background: "var(--solid)", color: "var(--solid-text)" }}>Skip to content</a>
 
       {/* Theme toggle — floating frosted chip (the top bar is gone) */}
       <button
@@ -224,7 +224,7 @@ export default function App() {
       </main>
 
       {/* ── Footer (extra bottom padding clears the floating dock) ── */}
-      <footer className="relative z-10 pb-24 sm:pb-28" style={{ background: "#142B45", color: "#c7d3e0" }}>
+      <footer className="relative z-10 pb-24 sm:pb-28" style={{ background: "var(--footer-bg)", color: "#c7d3e0" }}>
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="serif text-xl font-semibold text-white">John Rafael E. Pantollana</p>

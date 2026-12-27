@@ -68,7 +68,7 @@ export default function RoadmapPage() {
             </div>
             <div className="mt-5 h-2.5 overflow-hidden rounded-full" style={{ background: "var(--line2)" }} role="progressbar" aria-valuenow={totals.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Roadmap completion">
               <motion.div className="h-full rounded-full"
-                style={{ background: "#6688A6" }}
+                style={{ background: "var(--progress)" }}
                 initial={{ width: 0 }} animate={{ width: `${totals.pct}%` }}
                 transition={reduce ? { duration: 0.1 } : { type: "spring", bounce: 0, duration: 0.6 }} />
             </div>
@@ -96,7 +96,7 @@ export default function RoadmapPage() {
                   <div className="relative flex gap-4 sm:gap-6">
                     <div className={`serif z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border text-lg font-semibold sm:h-[72px] sm:w-[72px] sm:text-xl ${done === phase.milestones.length && phase.milestones.length ? "" : ""}`}
                       style={{
-                        background: pct === 100 ? "#142B45" : "var(--surface)", color: pct === 100 ? "#F8F7F3" : "var(--ink)",
+                        background: pct === 100 ? "var(--solid)" : "var(--surface)", color: pct === 100 ? "var(--solid-text)" : "var(--ink)",
                         borderColor: "var(--line)", boxShadow: "var(--shadow)", fontVariantNumeric: "tabular-nums",
                       }} aria-hidden>{phase.num}</div>
 
@@ -115,7 +115,7 @@ export default function RoadmapPage() {
                         </motion.span>
                       </button>
                       <div className="mx-5 h-1.5 overflow-hidden rounded-full sm:mx-6" style={{ background: "var(--line2)" }}>
-                        <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: "#6688A6" }} />
+                        <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: "var(--progress)" }} />
                       </div>
 
                       <AnimatePresence initial={false}>
@@ -138,7 +138,7 @@ export default function RoadmapPage() {
                                       {STATUSES.map((s) => (
                                         <button key={s.id} onClick={() => patchMilestone(phase.id, ms.id, { status: s.id })} aria-pressed={ms.status === s.id}
                                           className="rounded-full px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3"
-                                          style={ms.status === s.id ? { background: "#142B45", color: "#F8F7F3" } : { color: "var(--muted)" }}>{s.label}</button>
+                                          style={ms.status === s.id ? { background: "var(--solid)", color: "var(--solid-text)" } : { color: "var(--muted)" }}>{s.label}</button>
                                       ))}
                                     </div>
                                     <label className="flex items-center gap-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
