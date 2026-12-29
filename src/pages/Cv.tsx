@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown, Copy, Printer } from "lucide-react";
 import { CV_SECTIONS, PROFILE } from "../data/content";
-import { PageHero, Reveal, SampleTag, Shell } from "../components/ui";
+import { PageHero, Reveal, Shell } from "../components/ui";
 
 export default function CvPage({ navigate }: { navigate: (id: string) => void }) {
   const [copied, setCopied] = useState(false);
@@ -47,12 +47,11 @@ export default function CvPage({ navigate }: { navigate: (id: string) => void })
     <>
       <PageHero
         title="Curriculum Vitae"
-        lead={`${PROFILE.name} — ${PROFILE.title}. A concise record of education, clinical experience, and research. Entries marked as sample should be replaced with verified details before sharing.`}
+        lead={`${PROFILE.name} — ${PROFILE.title}. A concise record of education, clinical experience, and research, synced with the sections on the home page.`}
       >
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <SampleTag>Sample CV — replace before sharing</SampleTag>
           <span className="text-sm" style={{ color: "var(--muted)" }}>
-            {PROFILE.email} (sample) · {PROFILE.location}
+            {PROFILE.email} · {PROFILE.location}
           </span>
         </div>
       </PageHero>
@@ -104,7 +103,7 @@ export default function CvPage({ navigate }: { navigate: (id: string) => void })
             <div className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-3">
                 <button type="button" className="btn btn-primary" onClick={() => window.print()}>
-                  <Printer size={17} aria-hidden /> Download / print CV (sample)
+                  <Printer size={17} aria-hidden /> Download / print CV
                 </button>
                 <button type="button" className="btn btn-ghost" onClick={copyEmail} aria-live="polite">
                   {copied ? <Check size={17} aria-hidden /> : <Copy size={17} aria-hidden />}
@@ -112,7 +111,7 @@ export default function CvPage({ navigate }: { navigate: (id: string) => void })
                 </button>
               </div>
               <p className="max-w-sm text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Replace the sample with your real PDF: drop it in{" "}
+                Prefer a PDF version? Drop it in{" "}
                 <code className="font-semibold" style={{ color: "var(--ink)" }}>public/cv.pdf</code> and link it here.
               </p>
             </div>

@@ -3,6 +3,9 @@
 // real information; pages re-render automatically. Never present sample
 // rows as verified accomplishments.
 //
+import cot1 from "../assets/cot1.jpg";
+import cot2 from "../assets/cot2.jpg";
+
 export const PROFILE = {
   name: "John Rafael E. Pantollana",
   shortName: "John Rafael Pantollana",
@@ -88,6 +91,11 @@ export const ACADEMIC_ACHIEVEMENTS = {
           role: "Culture and Arts Head",
           period: "2022–2023",
         },
+        {
+          organization: "US Embassy Street Law Program",
+          role: "Youth Development for Safer Community",
+          period: "2019",
+        },
       ],
     },
     {
@@ -154,9 +162,10 @@ export const CLINICAL_EXPERIENCE = {
       title: "Pamaskong Handog 2026: Medical Mission & Children's Party",
       date: "December 12, 2026",
       location: "Brgy. Gambudes, Arakan, Cotabato",
-      lead: "",
-      description: "",
-      images: [],
+      lead: "Sharing the gift of care, compassion, and Christmas joy.",
+      description:
+        "A community outreach initiative that brings together medical service and holiday giving to create a meaningful experience for families and children in Brgy. Gambudes, Arakan, Cotabato. Through the provision of essential medical services, health education, and children's activities, the initiative seeks to promote community well-being while sharing the spirit of generosity and compassion. Beyond providing healthcare, it serves as a reminder that meaningful service also means bringing hope, connection, and joy to the communities we serve.",
+      images: [cot1, cot2],
     },
   ],
 };
@@ -168,24 +177,33 @@ export const JOURNEY = [
   { when: "Service", title: "Community & leadership", d: "Outreach, student organizations, and volunteer work beyond the classroom." },
 ];
 
+// Synced from the popup sections above — edit those, and the CV follows.
 export const CV_SECTIONS = [
   { id: "education", title: "Education", items: [
-    ["Medical school", "Brokenshire College School of Medicine — add years enrolled"], ["Undergraduate degree", "Mindanao State University — add course, campus & year graduated"],
-    ["Previous education", "[Senior high / secondary?] — replace"], ["Academic distinctions", "Add real distinctions only — currently none listed"],
+    ...ACADEMIC_ACHIEVEMENTS.education.map((e) => [e.program, `${e.school} (${e.period})`] as [string, string]),
   ]},
   { id: "clinical", title: "Clinical experience", items: [
-    ["Clinical rotations", "Sample entries — replace with real rotations"], ["Hospital affiliations", "Replace with real attachments"],
-    ["Departments", "Internal Medicine · Pediatrics · OB-GYN · Surgery · FCM · Psychiatry"], ["Key learning", "Replace with your own de-identified highlights"],
+    ...CLINICAL_EXPERIENCE.missions.map((m) => [m.date, `${m.title} — ${m.location}`] as [string, string]),
   ]},
   { id: "research", title: "Research experience", items: [
-    ["Research projects", "Sample projects — replace with real projects"], ["Presentations", "Replace with real conferences/venues"],
-    ["Collaborations", "Replace with real mentors/collaborators"],
+    ["Publication", RESEARCH_PUBLICATION.title],
+    ["Award", RESEARCH_PUBLICATION.award],
+    ["Presentations", RESEARCH_PUBLICATION.presentedAt.join(" · ")],
   ]},
   { id: "awards", title: "Awards & honors", items: [
-    ["Academic distinctions", "No awards listed yet — add as earned"], ["Scholarships", "Replace with real scholarships"], ["Research awards", "Replace with real awards"],
+    // Most recent first (Magna Cum Laude on top); competitions and the APMC participation row stay out of the CV.
+    ...[...ACADEMIC_ACHIEVEMENTS.education].reverse().flatMap((e) =>
+      e.recognitions.length && !e.school.includes("Brokenshire")
+        ? [[`${e.school} (${e.period})`, e.recognitions.join(" · ")] as [string, string]]
+        : []),
   ]},
   { id: "leadership", title: "Leadership & extracurricular", items: [
-    ["Student organizations", "Sample rows — replace with real memberships"], ["Community involvement", "Replace with real service"],
+    ...ACADEMIC_ACHIEVEMENTS.education.flatMap((e) =>
+      e.leadership.map((l) => [l.organization, `${l.role} (${l.period})`] as [string, string])),
+  ]},
+  { id: "professional", title: "Professional development", items: [
+    ...[...PROFESSIONAL_DEVELOPMENT.internships, ...PROFESSIONAL_DEVELOPMENT.personalExperiences].map((p) =>
+      [p.role, `${p.organization} · ${p.type} · ${p.period} (${p.duration}) · ${p.location} · ${p.mode} · Skills: ${p.skills.join(" · ")}`] as [string, string]),
   ]},
 ];
 

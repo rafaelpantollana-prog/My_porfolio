@@ -309,7 +309,10 @@ function ClinicalExperiencePopup() {
                       </p>
                     )}
                     {item.description && (
-                      <p className="ml-5 mt-2.5 text-justify text-[0.85rem] italic leading-relaxed sm:ml-8 sm:text-[0.9rem]" style={{ color: "var(--muted)" }}>
+                      <p
+                        className="ml-5 mt-2.5 border-l-2 pl-4 text-justify text-[0.85rem] italic leading-relaxed sm:ml-8 sm:pl-5 sm:text-[0.9rem]"
+                        style={{ color: "var(--muted)", borderColor: "var(--accent-soft)" }}
+                      >
                         {item.description}
                       </p>
                     )}
@@ -324,7 +327,7 @@ function ClinicalExperiencePopup() {
                         alt={`${item.title} photo ${i + 1}`}
                         loading="lazy"
                         className={
-                          i === 0
+                          i === 0 && item.images.length !== 2
                             ? "col-span-2 aspect-[16/10] w-full rounded-[14px] object-cover"
                             : "aspect-[3/2] w-full rounded-[14px] object-cover"
                         }
