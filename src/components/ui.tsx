@@ -46,7 +46,7 @@ export function SectionTitle({ title, sub }: { title: string; sub?: string }) {
   );
 }
 
-/* Portrait — real photo (public/my_profile.jpg). Swap the file to change it. */
+/* Portrait — real photo (public/my_profile-2.jpeg). Swap the file to change it. */
 export function Portrait({ className = "", ratio = "aspect-[4/5]" }: { className?: string; ratio?: string }) {
   return (
     <div className={`img-zoom relative ${ratio} rounded-3xl ${className}`} style={{ boxShadow: "var(--shadow)" }}>
