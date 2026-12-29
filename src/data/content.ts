@@ -49,6 +49,118 @@ export const RESEARCH_PUBLICATION = {
   ],
 };
 
+export const ACADEMIC_ACHIEVEMENTS = {
+  // Oldest to most recent. Competitions & leadership belong to the MSU-IIT entry.
+  education: [
+    {
+      school: "Mindanao State University – Iligan Institute of Technology (MSU-IIT) Integrated Developmental School",
+      program: "Humanities and Social Sciences (HUMSS)",
+      period: "2018–2020",
+      recognitions: ["With High Honor"],
+      competitions: [],
+      leadership: [],
+    },
+    {
+      school: "Mindanao State University – Iligan Institute of Technology (MSU-IIT)",
+      program: "Bachelor of Science in Psychology",
+      period: "2020–2024",
+      recognitions: ["Magna Cum Laude", "Department Best Thesis Award"],
+      competitions: [
+        {
+          title: "CASS Days Radio Broadcasting",
+          period: "2025",
+          results: ["Champion", "Best Speaker"],
+        },
+        {
+          title: "PAKASAN Radio Broadcasting",
+          period: "2025",
+          results: ["2nd Runner Up"],
+        },
+      ],
+      leadership: [
+        {
+          organization: "CASS Executive Council",
+          role: "Ways and Means Associate Secretary",
+          period: "2019–2020",
+        },
+        {
+          organization: "Psychology Society",
+          role: "Culture and Arts Head",
+          period: "2022–2023",
+        },
+      ],
+    },
+    {
+      school: "Brokenshire School of Medicine",
+      program: "Medicine",
+      period: "2026",
+      recognitions: ["APMC Regional Conference 2026 — Debate, Participant"],
+      competitions: [],
+      leadership: [],
+    },
+  ],
+};
+
+export const PROFESSIONAL_DEVELOPMENT = {
+  // Descending order (most recent first).
+  internships: [
+    {
+      role: "Human Resources and Admin Intern",
+      organization: "National Power Corporation (Napocor)",
+      type: "Internship",
+      period: "Jul 2023 – Aug 2023",
+      duration: "2 mos",
+      location: "Iligan, Northern Mindanao, Philippines",
+      mode: "On-site",
+      skills: ["English", "HR Recruitment", "+1 skill"],
+    },
+    {
+      role: "Clinical Psychology Intern",
+      organization: "Psychhelp Assessments and Psychological Center Co.–Cebu",
+      type: "Internship",
+      period: "Jun 2023 – Jul 2023",
+      duration: "2 mos",
+      location: "Cebu, Central Visayas, Philippines",
+      mode: "On-site",
+      skills: ["English", "Psychological Testing", "+2 skills"],
+    },
+  ],
+  personalExperiences: [
+    {
+      role: "Assistant Teacher (Psychology)",
+      organization: "Mindanao State University – Iligan Institute of Technology",
+      type: "Part-time",
+      period: "Sep 2023 – Dec 2023",
+      duration: "4 mos",
+      location: "Iligan, Northern Mindanao, Philippines",
+      mode: "On-site",
+      skills: ["English", "University Teaching"],
+    },
+  ],
+};
+
+export const CLINICAL_EXPERIENCE = {
+  missions: [
+    {
+      title: "Faith in Action: Medico-Legal Mission",
+      date: "May 30, 2026",
+      location: "Santo Tomas, Davao del Norte",
+      lead: "Bridging healthcare and justice through compassionate community service.",
+      description:
+        "A community-based initiative that brings together medical professionals, law practitioners, and student volunteers to provide accessible medical and legal services to underserved communities. Through collaborative efforts, the mission seeks to address essential health concerns, provide legal guidance, and promote awareness of fundamental rights and well-being.",
+      images: ["/Faith%20in%20Action%201.jpg", "/Faith%20in%20Action%202.jpg", "/Faith%20in%20Action%203.jpg"],
+    },
+    {
+      title: "Pamaskong Handog 2026: Medical Mission & Children's Party",
+      date: "December 12, 2026",
+      location: "Brgy. Gambudes, Arakan, Cotabato",
+      lead: "",
+      description: "",
+      images: [],
+    },
+  ],
+};
+
 export const JOURNEY = [
   { when: "Foundation", title: "Preclinical sciences", d: "Anatomy, physiology, biochemistry, pathology — building the vocabulary of disease." },
   { when: "Clinical years", title: "Hospital rotations", d: "Internal medicine, pediatrics, OB-GYN, surgery and more — learning at the bedside." },

@@ -9,7 +9,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { PROFILE, RESEARCH_PUBLICATION } from "../data/content";
+import { ACADEMIC_ACHIEVEMENTS, CLINICAL_EXPERIENCE, PROFESSIONAL_DEVELOPMENT, PROFILE, RESEARCH_PUBLICATION } from "../data/content";
 import { Reveal, SectionTitle, Shell } from "../components/ui";
 import AboutPage from "./About";
 import CvPage from "./Cv";
@@ -40,6 +40,7 @@ function ResearchPublicationPopup() {
     <div className="research-popup-body mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-10 sm:pb-20 sm:pt-20 lg:px-12">
       <Reveal>
         <div className="[container-type:inline-size]">
+        <div aria-hidden="true" className="mb-8 border-t sm:mb-10" style={{ borderColor: "var(--accent-soft)" }} />
         <div className="grid grid-cols-2 items-center gap-x-[3cqw] gap-y-5 [grid-template-areas:'msu_psych'_'title_title'] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:[grid-template-areas:'msu_title_psych']">
           <span className={`${logoClass} justify-self-start [grid-area:msu]`}>
             <img
@@ -87,6 +88,259 @@ function ResearchPublicationPopup() {
   );
 }
 
+function AcademicSectionTitle({ children }: { children: string }) {
+  return (
+    <h2 className="text-[0.78rem] font-bold uppercase" style={{ color: "var(--accent-soft)", letterSpacing: "0.12em" }}>
+      {children}
+    </h2>
+  );
+}
+
+function AcademicAchievementsPopup() {
+  return (
+    <div className="mx-auto max-w-3xl px-5 pb-16 pt-10 sm:px-10 sm:pb-20 sm:pt-14">
+      <Reveal>
+        {/* ── Education timeline: one formal vertical bar, hairline rules ── */}
+        <div className="mt-2">
+          <AcademicSectionTitle>Education</AcademicSectionTitle>
+          <ol className="relative mt-6 ml-[7px] border-l-2 pl-8 sm:pl-10" style={{ borderColor: "rgba(255,255,255,.38)" }}>
+            {ACADEMIC_ACHIEVEMENTS.education.map((entry) => (
+              <li key={entry.school} className="relative pb-10 last:pb-2 sm:pb-12">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-8 top-1.5 h-[15px] w-[15px] -translate-x-[7.5px] rounded-full sm:-left-10"
+                  style={{ background: "var(--bg)", border: "2px solid var(--accent-soft)" }}
+                />
+                <h3 className="serif max-w-xl text-xl font-semibold leading-snug sm:text-2xl" style={{ color: "var(--ink)" }}>
+                  {entry.school}
+                </h3>
+                <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <p className="text-base font-semibold sm:text-lg" style={{ color: "var(--ink2)" }}>
+                    {entry.program}
+                  </p>
+                  <p className="tnum shrink-0 text-sm font-semibold" style={{ color: "var(--muted)" }}>
+                    {entry.period}
+                  </p>
+                </div>
+                <p className="mt-5 text-[0.72rem] font-bold uppercase" style={{ color: "var(--accent-soft)", letterSpacing: "0.1em" }}>
+                  Recognition
+                </p>
+                <div
+                  className="mt-3 overflow-hidden rounded-[18px] border"
+                  style={{ borderColor: "var(--line)", background: "rgba(255,255,255,.05)" }}
+                >
+                  {entry.recognitions.map((item, i) => (
+                    <p
+                      key={item}
+                      className="px-4 py-4 text-[0.95rem] font-semibold leading-relaxed sm:px-5 sm:text-base"
+                      style={{
+                        color: "var(--ink)",
+                        letterSpacing: "-0.01em",
+                        ...(i > 0 ? { borderTop: "1px solid var(--line2)" } : undefined),
+                      }}
+                    >
+                      {item}
+                    </p>
+                  ))}
+                </div>
+
+                {/* Competitions & leadership earned at this school (MSU-IIT) */}
+                {entry.competitions.length > 0 && (
+                  <>
+                    <p className="mt-7 text-[0.72rem] font-bold uppercase" style={{ color: "var(--accent-soft)", letterSpacing: "0.1em" }}>
+                      Competitions
+                    </p>
+                    <div
+                      className="mt-3 overflow-hidden rounded-[18px] border"
+                      style={{ borderColor: "var(--line)", background: "rgba(255,255,255,.05)" }}
+                    >
+                      {entry.competitions.map((item, i) => (
+                        <div
+                          key={item.title}
+                          className="px-4 py-4 sm:px-5"
+                          style={i > 0 ? { borderTop: "1px solid var(--line2)" } : undefined}
+                        >
+                          <h4 className="text-[0.95rem] font-semibold sm:text-base" style={{ color: "var(--ink)", letterSpacing: "-0.01em" }}>
+                            {item.title}
+                            <span className="tnum ml-2 text-sm font-semibold" style={{ color: "var(--muted)" }}>{item.period}</span>
+                          </h4>
+                          <p className="mt-1 text-sm leading-relaxed sm:text-[0.95rem]" style={{ color: "var(--muted)" }}>
+                            {item.results.join("  ·  ")}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {entry.leadership.length > 0 && (
+                  <>
+                    <p className="mt-6 text-[0.72rem] font-bold uppercase" style={{ color: "var(--accent-soft)", letterSpacing: "0.1em" }}>
+                      Leadership
+                    </p>
+                    <div
+                      className="mt-3 overflow-hidden rounded-[18px] border"
+                      style={{ borderColor: "var(--line)", background: "rgba(255,255,255,.05)" }}
+                    >
+                      {entry.leadership.map((item, i) => (
+                        <div
+                          key={item.organization}
+                          className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-4 sm:px-5"
+                          style={i > 0 ? { borderTop: "1px solid var(--line2)" } : undefined}
+                        >
+                          <div className="min-w-0">
+                            <h4 className="text-[0.95rem] font-semibold sm:text-base" style={{ color: "var(--ink)", letterSpacing: "-0.01em" }}>
+                              {item.organization}
+                            </h4>
+                            <p className="mt-1 text-sm leading-relaxed sm:text-[0.95rem]" style={{ color: "var(--muted)" }}>
+                              {item.role}
+                            </p>
+                          </div>
+                          <p className="tnum shrink-0 text-sm font-semibold" style={{ color: "var(--muted)" }}>
+                            {item.period}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+      </Reveal>
+    </div>
+  );
+}
+
+type ExperienceEntry = (typeof PROFESSIONAL_DEVELOPMENT.internships)[number];
+
+function ExperienceRow({ item, first }: { item: ExperienceEntry; first: boolean }) {
+  return (
+    <div
+      className="px-5 py-6 sm:px-7 sm:py-7"
+      style={first ? undefined : { borderTop: "1px solid var(--line2)" }}
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="text-lg font-semibold sm:text-xl" style={{ color: "var(--ink)", letterSpacing: "-0.01em" }}>
+          {item.role}
+        </h3>
+        <p className="tnum shrink-0 text-sm font-semibold" style={{ color: "var(--muted)" }}>
+          {item.period} · {item.duration}
+        </p>
+      </div>
+      <p className="mt-1.5 text-[0.95rem] leading-relaxed sm:text-base" style={{ color: "var(--ink2)" }}>
+        {item.organization} · {item.type}
+      </p>
+      <p className="mt-1 text-sm leading-relaxed sm:text-[0.95rem]" style={{ color: "var(--muted)" }}>
+        {item.location} · {item.mode}
+      </p>
+      <p className="mt-4 text-sm leading-relaxed sm:text-[0.95rem]" style={{ color: "var(--ink2)" }}>
+        <span className="font-bold" style={{ color: "var(--accent-soft)" }}>Skills&nbsp;&nbsp;</span>
+        <span className="font-semibold">{item.skills.join(" · ")}</span>
+      </p>
+    </div>
+  );
+}
+
+function ExperiencePanel({ entries }: { entries: ExperienceEntry[] }) {
+  return (
+    <div
+      className="mt-5 overflow-hidden rounded-[22px] border"
+      style={{ borderColor: "var(--line)", background: "rgba(255,255,255,.05)" }}
+    >
+      {entries.map((item, i) => (
+        <ExperienceRow key={item.role} item={item} first={i === 0} />
+      ))}
+    </div>
+  );
+}
+
+function ProfessionalDevelopmentPopup() {
+  return (
+    <div className="mx-auto max-w-3xl px-5 pb-16 pt-10 sm:px-10 sm:pb-20 sm:pt-14">
+      <Reveal>
+        <div className="mt-2">
+          <AcademicSectionTitle>Internships</AcademicSectionTitle>
+          <ExperiencePanel entries={PROFESSIONAL_DEVELOPMENT.internships} />
+        </div>
+        <div className="mt-12">
+          <AcademicSectionTitle>Personal Experience</AcademicSectionTitle>
+          <ExperiencePanel entries={PROFESSIONAL_DEVELOPMENT.personalExperiences} />
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+function ClinicalExperiencePopup() {
+  return (
+    <div className="mx-auto max-w-3xl px-5 pb-16 pt-10 sm:px-10 sm:pb-20 sm:pt-14">
+      <Reveal>
+        <div className="mt-2">
+          <AcademicSectionTitle>Medical Missions</AcademicSectionTitle>
+          <div
+            className="mt-5 overflow-hidden rounded-[22px] border"
+            style={{ borderColor: "var(--line)", background: "rgba(255,255,255,.05)" }}
+          >
+            {CLINICAL_EXPERIENCE.missions.map((item, i) => (
+              <div
+                key={item.title}
+                className="px-5 py-6 sm:px-7 sm:py-7"
+                style={i > 0 ? { borderTop: "1px solid var(--line2)" } : undefined}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="text-lg font-semibold sm:text-xl" style={{ color: "var(--ink)", letterSpacing: "-0.01em" }}>
+                    {item.title}
+                  </h3>
+                  <p className="tnum shrink-0 text-sm font-semibold" style={{ color: "var(--muted)" }}>
+                    {item.date}
+                  </p>
+                </div>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed sm:text-base" style={{ color: "var(--muted)" }}>
+                  {item.location}
+                </p>
+                {(item.lead || item.description) && (
+                  <div className="mt-6 border-t pt-5" style={{ borderColor: "var(--line)" }}>
+                    {item.lead && (
+                      <p className="text-base font-semibold leading-relaxed sm:text-lg" style={{ color: "var(--ink2)" }}>
+                        {item.lead}
+                      </p>
+                    )}
+                    {item.description && (
+                      <p className="ml-5 mt-2.5 text-justify text-[0.85rem] italic leading-relaxed sm:ml-8 sm:text-[0.9rem]" style={{ color: "var(--muted)" }}>
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {item.images.length > 0 && (
+                  <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
+                    {item.images.map((src, i) => (
+                      <img
+                        key={src}
+                        src={src}
+                        alt={`${item.title} photo ${i + 1}`}
+                        loading="lazy"
+                        className={
+                          i === 0
+                            ? "col-span-2 aspect-[16/10] w-full rounded-[14px] object-cover"
+                            : "aspect-[3/2] w-full rounded-[14px] object-cover"
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
 const FEATURED: Featured[] = [
   {
     title: "Clinical Experience",
@@ -94,7 +348,7 @@ const FEATURED: Featured[] = [
       "Rotations, bedside learning, and the slow accumulation of clinical judgment — case by case, patient by patient.",
     target: "clinical",
     icon: Stethoscope,
-    Component: CvPage,
+    Component: ClinicalExperiencePopup,
   },
   {
     title: "Research & Publications",
@@ -107,18 +361,17 @@ const FEATURED: Featured[] = [
   {
     title: "Academic Achievements",
     description:
-      "Education, distinctions, and certifications, documented plainly and in order on the curriculum vitae.",
+      "Education, distinctions, competition awards, and leadership — documented plainly and in order.",
     target: "cv",
     icon: GraduationCap,
-    Component: CvPage,
+    Component: AcademicAchievementsPopup,
   },
   {
     title: "Professional Development",
-    description:
-      "Skills pursued deliberately between rotations — communication, documentation, and reflective practice.",
+    description: "Internships, Conferences, Personal Experiences",
     target: "development",
     icon: TrendingUp,
-    Component: CvPage,
+    Component: ProfessionalDevelopmentPopup,
   },
 ];
 
