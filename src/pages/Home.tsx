@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { createPortal } from "react-dom";
 import {
   ArrowRight,
   FlaskConical,
@@ -534,7 +535,9 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
 
       </Shell>
 
-      {/* ── Featured pop-up: the section's own content, in a dialog ──── */}
+      {/* ── Featured pop-up: portaled to <body> so <main>'s stacking context
+             (z-10) cannot trap it below the root-level dock (z-[60]). ──── */}
+      {createPortal(
       <AnimatePresence>
         {open && (
           <motion.div
@@ -594,6 +597,7 @@ export default function HomePage({ navigate }: { navigate: (id: string) => void 
           </motion.div>
         )}
       </AnimatePresence>
+      , document.body)}
     </>
   );
 }

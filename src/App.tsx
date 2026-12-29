@@ -51,7 +51,10 @@ function idFromHash(): PageId | null {
 export default function App() {
   const [active, setActive] = useState<PageId>("home");
   const [moreOpen, setMoreOpen] = useState(false);
-  const [dark, setDark] = useState(() => { try { return localStorage.getItem("rafael-theme") === "dark"; } catch { return false; } });
+  // Default is DARK for every first-time visitor (localhost included). Only an
+  // explicit saved "light" choice (v2 key) opts back to light. The old key auto-saved
+  // "light" on first visit, so it is intentionally not read anymore.
+  const [dark, setDark] = useState(() => { try { return localStorage.getItem("rafael-theme-v2") !== "light"; } catch { return true; } });
   const [showTop, setShowTop] = useState(false);
   const reduce = useReducedMotion();
   const scrollLockRef = useRef<PageId | null>(null);
@@ -143,7 +146,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    try { localStorage.setItem("rafael-theme", dark ? "dark" : "light"); } catch { /* noop */ }
+    try { localStorage.setItem("rafael-theme-v2", dark ? "dark" : "light"); } catch { /* noop */ }
   }, [dark]);
 
   const moreActive = MORE_MOBILE.includes(active);
